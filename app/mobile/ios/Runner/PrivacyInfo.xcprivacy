@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  ASCEND App Privacy Manifest (draft prepared on Windows host; NOT TESTED in Xcode).
+  Before App Store submission:
+  1. Add this file to the Runner target in Xcode (do not hand-edit project.pbxproj on Windows).
+  2. Lint with: plutil -lint ios/Runner/PrivacyInfo.xcprivacy
+  3. Generate and review Xcode's aggregated Privacy Report covering all resolved SwiftPM/CocoaPods SDKs.
+  4. Verify whether any third-party SDK requires additional Required Reason API declarations.
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array/>
+</dict>
+</plist>

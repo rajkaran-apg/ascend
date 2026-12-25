@@ -1,0 +1,13 @@
+# Copy to android/key.properties locally (gitignored) OR pass as environment
+# variables in CI / local shells. NEVER commit real keystores or passwords.
+#
+# Environment variable equivalents:
+#   ASCEND_KEYSTORE_PATH
+#   ASCEND_STORE_PASSWORD
+#   ASCEND_KEY_ALIAS
+#   ASCEND_KEY_PASSWORD
+
+storeFile=/absolute/path/to/upload-keystore.jks
+storePassword=REPLACE_WITH_STORE_PASSWORD
+keyAlias=REPLACE_WITH_KEY_ALIAS
+keyPassword=REPLACE_WITH_KEY_PASSWORD
