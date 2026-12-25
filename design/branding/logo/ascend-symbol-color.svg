@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="ASCEND symbol">
+  <defs>
+    <linearGradient id="ascendGrad" x1="16" y1="80" x2="84" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="55%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="ascendBlade" x1="50" y1="30" x2="84" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <path d="M16 80 L43 18 L56 18 L34 67 L52 67 L46 80 Z" fill="url(#ascendGrad)"/>
+  <path d="M59 31 L84 80 L67 80 L50 47 Z" fill="url(#ascendBlade)"/>
+</svg>

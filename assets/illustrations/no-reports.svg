@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" role="img" aria-label="no reports">
+  <defs>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#2563EB"/></linearGradient>
+    <linearGradient id="gViolet" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient>
+    <radialGradient id="gHalo" cx="50%" cy="50%" r="48%"><stop offset="0%" stop-color="#2563EB" stop-opacity="0.22"/><stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="120" cy="92" r="74" fill="url(#gHalo)"/>
+  <rect x="60" y="46" width="120" height="90" rx="14" fill="#131D3A" stroke="#4F6286" stroke-width="2.5"/><rect x="82" y="96" width="16" height="24" rx="4" fill="#253252"/><rect x="112" y="76" width="16" height="44" rx="4" fill="url(#gBlue)" opacity="0.65"/><rect x="142" y="88" width="16" height="32" rx="4" fill="url(#gViolet)" opacity="0.65"/>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="ASCEND app icon master">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F1C3F"/>
+      <stop offset="55%" stop-color="#0B132B"/>
+      <stop offset="100%" stop-color="#070C1A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#7C3AED" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#070C1A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="markMain" x1="16" y1="80" x2="56" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="55%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="markBlade" x1="50" y1="31" x2="84" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bgGrad)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <g transform="translate(112, 112) scale(8)">
+    <path d="M16 80 L43 18 L56 18 L34 67 L52 67 L46 80 Z" fill="url(#markMain)"/>
+    <path d="M59 31 L84 80 L67 80 L50 47 Z" fill="url(#markBlade)"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="432" height="432" role="img" aria-label="ASCEND Android adaptive background">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F1C3F"/>
+      <stop offset="60%" stop-color="#0B132B"/>
+      <stop offset="100%" stop-color="#070C1A"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" fill="url(#abg)"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="720" height="480" role="img" aria-label="ASCEND vertical logo with tagline">
+  <defs>
+    <linearGradient id="vGrad" x1="16" y1="80" x2="84" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="240" rx="20" fill="#0B132B"/>
+  <g transform="translate(130, 20) scale(1.0)">
+    <path d="M16 80 L43 18 L56 18 L34 67 L52 67 L46 80 Z" fill="url(#vGrad)"/>
+    <path d="M59 31 L84 80 L67 80 L50 47 Z" fill="#A78BFA"/>
+  </g>
+  <text x="180" y="156" text-anchor="middle" fill="#F1F5F9" font-family="Plus Jakarta Sans, Segoe UI, system-ui, sans-serif" font-size="40" font-weight="700" letter-spacing="8">ASCEND</text>
+  <text x="180" y="190" text-anchor="middle" fill="#B3C0D4" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="500" letter-spacing="0.4">Eat with discipline. Train with purpose. Become unstoppable.</text>
+</svg>

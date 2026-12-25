@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCEND — High-Fidelity UI Preview Board (Offline Prototype)</title>
+  <style>
+    :root {
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg-base: #070C1A;
+      --surface-primary: #0B132B;
+      --surface-elevated: #131D3A;
+      --surface-highest: #1B2748;
+      --surface-glass: rgba(19, 29, 58, 0.82);
+      --border-subtle: #253252;
+      --border-strong: #4F6286;
+      --text-primary: #F1F5F9;
+      --text-secondary: #B3C0D4;
+      --text-muted: #8FA1BC;
+      --accent-primary: #60A5FA;
+      --on-primary: #070C1A;
+      --primary-container: #172554;
+      --accent-secondary: #A78BFA;
+      --on-secondary: #070C1A;
+      --success: #34D399;
+      --success-bg: rgba(52, 211, 153, 0.14);
+      --warning: #FBBF24;
+      --warning-bg: rgba(251, 191, 36, 0.14);
+      --error: #FCA5A5;
+      --error-bg: rgba(252, 165, 165, 0.14);
+      --info: #38BDF8;
+      --info-bg: rgba(56, 189, 248, 0.14);
+      --rest: #94A3B8;
+      --rest-bg: rgba(148, 163, 184, 0.14);
+      --card-shadow: none;
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --frame-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #F6F8FC;
+      --surface-primary: #FFFFFF;
+      --surface-elevated: #EEF2F7;
+      --surface-highest: #E2E8F0;
+      --surface-glass: rgba(255, 255, 255, 0.86);
+      --border-subtle: #D5DEEA;
+      --border-strong: #6B7C93;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-primary: #1D4ED8;
+      --on-primary: #FFFFFF;
+      --primary-container: #DBEAFE;
+      --accent-secondary: #6D28D9;
+      --on-secondary: #FFFFFF;
+      --success: #047857;
+      --success-bg: #ECFDF5;
+      --warning: #B45309;
+      --warning-bg: #FFFBEB;
+      --error: #B91C1C;
+      --error-bg: #FEF2F2;
+      --info: #0369A1;
+      --info-bg: #F0F9FF;
+      --rest: #475569;
+      --rest-bg: #F1F5F9;
+      --card-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --glass-border: #D5DEEA;
+      --frame-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.45;
+      padding: 24px;
+      transition: background 220ms ease, color 220ms ease;
+    }
+
+    .board-header {
+      max-width: 1400px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .board-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .board-sub {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .theme-btn {
+      height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-primary);
+      color: var(--text-primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .screen-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .phone {
+      width: 344px;
+      min-height: 640px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 34px;
+      padding: 18px 16px 86px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--frame-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-left { display: flex; align-items: center; gap: 10px; }
+    .muted { color: var(--text-muted); font-size: 12px; }
+    .sec { color: var(--text-secondary); font-size: 13px; }
+    .h1 { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .h2 { font-family: var(--font-display); font-size: 15px; font-weight: 600; }
+    .stat { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .avatar {
+      width: 34px; height: 34px; border-radius: 999px;
+      background: var(--primary-container);
+      border: 2px solid var(--accent-primary);
+      color: var(--accent-primary);
+      font-weight: 700; font-size: 12px;
+      display: grid; place-items: center;
+    }
+
+    .card {
+      background: var(--surface-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .card.glass {
+      background: var(--surface-glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+    }
+
+    .card.planned {
+      border: 1.5px dashed var(--accent-secondary);
+      background: var(--surface-primary);
+    }
+
+    .card.rest {
+      border: 1px solid var(--rest);
+      background: var(--rest-bg);
+    }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600;
+      padding: 4px 8px; border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .pill.info { background: var(--info-bg); color: var(--info); }
+    .pill.success { background: var(--success-bg); color: var(--success); }
+    .pill.warn { background: var(--warning-bg); color: var(--warning); }
+    .pill.rest { background: var(--rest-bg); color: var(--rest); }
+    .pill.plan { border: 1px dashed var(--accent-secondary); color: var(--accent-secondary); }
+
+    .ring {
+      width: 78px; height: 78px; border-radius: 999px; flex-shrink: 0;
+      background: conic-gradient(var(--accent-primary) 0% 68%, var(--surface-highest) 68% 100%);
+      display: grid; place-items: center;
+    }
+    .ring-inner {
+      width: 60px; height: 60px; border-radius: 999px;
+      background: var(--surface-elevated);
+      display: grid; place-items: center;
+      font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums;
+    }
+
+    .btn-primary {
+      width: 100%; height: 46px; border: none; border-radius: var(--radius-md);
+      background: var(--accent-primary); color: var(--on-primary);
+      font-weight: 600; font-size: 14px;
+    }
+
+    .btn-sec {
+      height: 36px; padding: 0 12px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong); background: transparent;
+      color: var(--text-primary); font-weight: 600; font-size: 12px;
+    }
+
+    .chips { display: flex; gap: 6px; overflow: hidden; }
+    .chip {
+      padding: 8px 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle); background: var(--surface-primary);
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+
+    .bar-track {
+      height: 8px; background: var(--surface-highest); border-radius: 6px; overflow: hidden; margin-top: 6px;
+    }
+    .bar-fill { height: 100%; border-radius: 6px; background: var(--accent-primary); }
+    .bar-fill.water { background: var(--info); }
+    .bar-fill.ok { background: var(--success); }
+
+    .nav-pill {
+      position: absolute; bottom: 12px; left: 12px; right: 12px; height: 58px;
+      background: var(--surface-glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; text-align: center;
+      font-size: 11px; font-weight: 600; color: var(--text-secondary);
+    }
+    .nav-active {
+      background: var(--primary-container); color: var(--accent-primary);
+      margin: 0 4px; padding: 8px 0; border-radius: 14px;
+    }
+
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; margin-top: 10px;
+    }
+    .cal-head { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .cal-cell {
+      aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 600; gap: 2px;
+    }
+    .cal-cell.ok { background: var(--success-bg); color: var(--success); border-color: transparent; }
+    .cal-cell.rest { background: var(--rest-bg); color: var(--rest); border-color: var(--rest); }
+    .cal-cell.part { background: var(--primary-container); color: var(--accent-primary); border-color: transparent; }
+    .cal-cell.today { border: 2px solid var(--accent-primary); }
+
+    .set-row {
+      display: grid; grid-template-columns: 28px 1fr 56px 46px 34px; gap: 6px; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid var(--border-subtle); font-size: 13px; font-variant-numeric: tabular-nums;
+    }
+    .box {
+      background: var(--surface-elevated); border: 1.5px solid var(--border-strong);
+      border-radius: 8px; padding: 6px 4px; text-align: center; font-weight: 600;
+    }
+    .chk {
+      width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+      background: var(--success-bg); color: var(--success); font-weight: 700;
+    }
+    .chk.off { background: var(--surface-elevated); color: var(--text-muted); border: 1.5px solid var(--border-strong); }
+
+    .input-mock {
+      height: 44px; border-radius: var(--radius-md); border: 1.5px solid var(--border-strong);
+      background: var(--surface-elevated); padding: 0 12px; display: flex; align-items: center;
+      font-size: 13px; color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <header class="board-header">
+    <div>
+      <div class="board-title">ASCEND — High-Fidelity UI Preview Board</div>
+      <div class="board-sub">Offline prototype · Exact WCAG-verified Milestone 7/9 tokens · Not Figma source or Flutter code</div>
+    </div>
+    <button class="theme-btn" id="toggleBtn" type="button">Switch to Light Theme</button>
+  </header>
+
+  <main class="grid">
+    <!-- S-13 Home Dashboard -->
+    <section class="phone-wrap">
+      <div class="screen-label">S-13 · Home Dashboard</div>
+      <div class="phone">
+        <div class="row">
+          <div>
+            <div class="sec">Good morning</div>
+            <div class="h1">Raj</div>
+          </div>
+          <div class="row-left">
+            <span class="muted">Fri, 25 Dec</span>
+            <div class="avatar">R</div>
+          </div>
+        </div>
+
+        <div class="card glass">
+          <div class="row-left" style="gap:14px">
+            <div class="ring"><div class="ring-inner">68%</div></div>
+            <div>
+              <div class="h2">Balanced day</div>
+              <div class="pill rest" style="margin:6px 0">☾ 1 rest day banked</div>
+              <div class="sec">"Steady pace beats loud promises."</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card planned">
+          <div class="row">
+            <span class="pill info">ON-DEVICE</span>
+            <span class="muted">Dismiss</span>
+          </div>
+          <div class="h2" style="margin-top:8px">Have a plan file?</div>
+          <div class="sec" style="margin:4px 0 10px">Import PDF, CSV, XLSX, or photo locally.</div>
+          <button class="btn-sec" type="button">Import plan</button>
+        </div>
+
+        <div class="chips">
+          <div class="chip">+250 ml</div>
+          <div class="chip">Log meal</div>
+          <div class="chip">Workout</div>
+          <div class="chip">Sleep</div>
+        </div>
+
+        <div class="card">
+          <div class="row"><span class="h2">Upper A</span><span class="pill plan">PLANNED</span></div>
+          <div class="muted" style="margin:4px 0 8px">6 exercises · est. 45 min</div>
+          <button class="btn-primary" type="button" style="height:40px">Start workout</button>
+        </div>
+
+        <div class="card">
+          <div class="row"><span class="h2">Nutrition</span><span class="stat">1,240 kcal</span></div>
+          <div class="muted">Actual logged · Planned: 2,000 kcal</div>
+          <div class="bar-track"><div class="bar-fill" style="width:62%"></div></div>
+        </div>
+
+        <div class="card">
+          <div class="row"><span class="h2">Hydration</span><span class="stat">1,500 / 2,500 ml</span></div>
+          <div class="bar-track"><div class="bar-fill water" style="width:60%"></div></div>
+        </div>
+
+        <div class="nav-pill">
+          <div class="nav-active">Home</div><div>Track</div><div>Cal</div><div>Insights</div><div>More</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S-17 Smart Import Review -->
+    <section class="phone-wrap">
+      <div class="screen-label">S-17 · Smart Plan Import Review</div>
+      <div class="phone" style="padding-bottom:20px">
+        <div class="row"><span class="h1">Review Draft</span><span class="pill info">ON-DEVICE</span></div>
+        <div class="card">
+          <div class="row"><span class="sec">Detected plan</span><strong>Workout Plan ▾</strong></div>
+          <div class="pill warn" style="margin-top:8px">▲ 2 items need review before saving</div>
+        </div>
+
+        <div class="chips">
+          <div class="chip" style="border-color:var(--accent-primary);color:var(--accent-primary)">All (4)</div>
+          <div class="chip">Needs review (2)</div>
+          <div class="chip">Skipped</div>
+        </div>
+
+        <div class="card">
+          <div class="row"><span class="h2">Bench Press</span><span class="pill warn">▲ UNKNOWN WEIGHT</span></div>
+          <div class="muted" style="margin:4px 0 8px">Extracted: "3 x 8–10 @ ?" · Never auto-filled</div>
+          <div class="row"><span class="pill rest">EXTRACTED</span><button class="btn-sec" type="button">Edit</button></div>
+        </div>
+
+        <div class="card">
+          <div class="row"><span class="h2">Barbell Squat</span><span class="pill success">✓ READY</span></div>
+          <div class="muted" style="margin:4px 0 8px">4 × 5 · Suggested rest: 120 s (verify)</div>
+          <div class="row"><span class="pill plan">SUGGESTED</span><button class="btn-sec" type="button">Edit</button></div>
+        </div>
+
+        <div class="card">
+          <div class="row"><span class="h2">Oats & Milk</span><span class="pill warn">▲ MISSING FIBER</span></div>
+          <div class="muted" style="margin:4px 0 8px">Macro left as — (Unknown) until edited</div>
+          <div class="row"><span class="pill rest">EXTRACTED</span><button class="btn-sec" type="button">Edit</button></div>
+        </div>
+
+        <div style="margin-top:auto">
+          <button class="btn-primary" type="button">Continue to Preview</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S-38 Active Workout -->
+    <section class="phone-wrap">
+      <div class="screen-label">S-38 · Active Workout (Focus Mode)</div>
+      <div class="phone" style="padding-bottom:20px">
+        <div class="row">
+          <div>
+            <div class="h1">Upper A</div>
+            <div class="muted">Auto-saved · 00:18:42</div>
+          </div>
+          <button class="btn-sec" type="button" style="border-color:var(--accent-primary);color:var(--accent-primary)">Finish</button>
+        </div>
+
+        <div class="card">
+          <div class="h2">Incline DB Press</div>
+          <div class="muted" style="margin-bottom:8px">Prev session: 20 kg × 10</div>
+          <div class="set-row muted"><div>#</div><div>Prev</div><div>kg</div><div>Reps</div><div>✓</div></div>
+          <div class="set-row"><div>1</div><div class="muted">20 × 10</div><div class="box">20</div><div class="box">10</div><div class="chk">✓</div></div>
+          <div class="set-row"><div>2</div><div class="muted">20 × 10</div><div class="box">20</div><div class="box">9</div><div class="chk">✓</div></div>
+          <div class="set-row" style="border:none"><div>3</div><div class="muted">20 × 9</div><div class="box">20</div><div class="box">—</div><div class="chk off"></div></div>
+          <div class="row" style="margin-top:8px"><button class="btn-sec" type="button">+ Add set</button><span class="muted">+ Note</span></div>
+        </div>
+
+        <div class="card" style="background:var(--primary-container);border-color:var(--accent-primary)">
+          <div class="row">
+            <div>
+              <div class="muted">Rest Timer</div>
+              <div class="stat" style="font-size:26px">01:12</div>
+            </div>
+            <div class="row-left">
+              <button class="btn-sec" type="button">-15s</button>
+              <button class="btn-sec" type="button">+15s</button>
+              <button class="btn-sec" type="button">Skip</button>
+            </div>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:45%"></div></div>
+        </div>
+
+        <div class="row" style="margin-top:auto">
+          <button class="btn-sec" type="button" style="flex:1;height:44px">+ Add exercise</button>
+          <button class="btn-sec" type="button" style="height:44px;color:var(--error);border-color:var(--error)">Discard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S-47 Discipline Calendar & S-52 Local League -->
+    <section class="phone-wrap">
+      <div class="screen-label">S-47 Calendar · S-52 Local League</div>
+      <div class="phone">
+        <div class="card">
+          <div class="row"><span class="h2">December 2026</span><span class="pill rest">14 ✓ · 4 ☾</span></div>
+          <div class="cal-grid">
+            <div class="cal-head">M</div><div class="cal-head">T</div><div class="cal-head">W</div><div class="cal-head">T</div><div class="cal-head">F</div><div class="cal-head">S</div><div class="cal-head">S</div>
+            <div class="cal-cell ok">1✓</div><div class="cal-cell ok">2✓</div><div class="cal-cell part">3◐</div><div class="cal-cell rest">4☾</div><div class="cal-cell ok">5✓</div><div class="cal-cell">6</div><div class="cal-cell ok">7✓</div>
+            <div class="cal-cell ok">8✓</div><div class="cal-cell rest">9☾</div><div class="cal-cell ok">10✓</div><div class="cal-cell part">11◐</div><div class="cal-cell ok today">12✓</div><div class="cal-cell">13</div><div class="cal-cell">14</div>
+          </div>
+          <div class="muted" style="margin-top:8px">Rest days (☾) preserve your consistency streak.</div>
+        </div>
+
+        <div class="card">
+          <div class="row"><span class="h2">Local League</span><span class="pill info">LOCAL</span></div>
+          <div class="muted" style="margin:4px 0 10px">On this device only · Capped at 100 pts/day</div>
+          <div class="row" style="padding:8px 0;border-bottom:1px solid var(--border-subtle)">
+            <div class="row-left"><strong>#1T</strong><div class="avatar">R</div><span>Raj</span></div>
+            <span class="stat">575</span>
+          </div>
+          <div class="row" style="padding:8px 0">
+            <div class="row-left"><strong>#1T</strong><div class="avatar">A</div><span>Alex</span></div>
+            <span class="stat">575</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="h2" style="margin-bottom:8px">Component Specimens</div>
+          <div class="input-mock" style="margin-bottom:8px">Persistent labeled input · border.strong</div>
+          <div class="row" style="flex-wrap:wrap;gap:6px">
+            <span class="pill success">✓ Balanced</span>
+            <span class="pill warn">▲ Partial</span>
+            <span class="pill rest">☾ Rest Day</span>
+            <span class="pill plan">Planned</span>
+          </div>
+        </div>
+
+        <div class="nav-pill">
+          <div>Home</div><div>Track</div><div class="nav-active">Cal</div><div>Insights</div><div>More</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btn = document.getElementById('toggleBtn');
+    btn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      btn.textContent = next === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme';
+    });
+  </script>
+</body>
+</html>

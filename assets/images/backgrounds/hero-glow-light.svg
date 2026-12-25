@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 260" width="390" height="260" role="img" aria-label="Subtle light hero ambient background">
+  <defs>
+    <radialGradient id="l1" cx="16%" cy="18%" r="55%"><stop offset="0%" stop-color="#DBEAFE" stop-opacity="0.75"/><stop offset="100%" stop-color="#F6F8FC" stop-opacity="0"/></radialGradient>
+    <radialGradient id="l2" cx="88%" cy="28%" r="50%"><stop offset="0%" stop-color="#EDE9FE" stop-opacity="0.65"/><stop offset="100%" stop-color="#F6F8FC" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="390" height="260" fill="#F6F8FC"/>
+  <rect width="390" height="260" fill="url(#l1)"/>
+  <rect width="390" height="260" fill="url(#l2)"/>
+</svg>

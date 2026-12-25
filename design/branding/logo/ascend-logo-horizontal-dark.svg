@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" width="840" height="200" role="img" aria-label="ASCEND horizontal logo dark background">
+  <defs>
+    <linearGradient id="dGrad" x1="16" y1="80" x2="84" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="100" rx="16" fill="#070C1A"/>
+  <g transform="translate(18, 12) scale(0.76)">
+    <path d="M16 80 L43 18 L56 18 L34 67 L52 67 L46 80 Z" fill="url(#dGrad)"/>
+    <path d="M59 31 L84 80 L67 80 L50 47 Z" fill="#A78BFA"/>
+  </g>
+  <text x="114" y="64" fill="#F1F5F9" font-family="Plus Jakarta Sans, Segoe UI, system-ui, sans-serif" font-size="44" font-weight="700" letter-spacing="8">ASCEND</text>
+</svg>
