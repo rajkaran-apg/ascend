@@ -1,5 +1,6 @@
 import 'package:ascend_app/core/database/database_providers.dart';
 import 'package:ascend_app/core/logging/app_logger.dart';
+import 'package:ascend_app/features/hydration/presentation/hydration_providers.dart';
 import 'package:ascend_app/features/profiles/data/biometric_auth_service.dart';
 import 'package:ascend_app/features/profiles/data/drift_profile_management_repository.dart';
 import 'package:ascend_app/features/profiles/data/profile_pin_service.dart';
@@ -384,6 +385,9 @@ class ProfileSessionNotifier extends Notifier<ProfileSessionState> {
     if (!deleted) return false;
 
     await _pinService.clearPinMaterial(profileId);
+    await ref
+        .read(localNotificationGatewayProvider)
+        .cancelProfileSchedule(profileId);
     if (token != _switchToken) return true;
 
     final remaining = await _repo.listProfiles();

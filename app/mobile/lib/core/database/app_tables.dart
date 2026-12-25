@@ -3,8 +3,8 @@ import 'package:drift/drift.dart';
 /// Current production Drift schema version.
 ///
 /// Increment on every structural schema change and add a tested forward
-/// migration inside `database_migrations.dart`.
-const int kAscendSchemaVersion = 1;
+/// migration inside `app_database.dart` / `database_migrations.dart`.
+const int kAscendSchemaVersion = 2;
 
 // ---------------------------------------------------------------------------
 // 1. Profiles & Profile Settings
@@ -208,6 +208,63 @@ class HydrationRecords extends Table {
 
   @override
   List<String> get customConstraints => ['CHECK (amount_ml > 0)'];
+}
+
+/// Effective-date history of daily hydration targets so historical summaries
+/// always evaluate past days against the goal that applied on that date.
+@TableIndex(
+  name: 'idx_hydration_goals_profile_date',
+  columns: {#profileId, #effectiveFromDateKey},
+  unique: true,
+)
+class HydrationGoalHistory extends Table {
+  TextColumn get id => text()();
+  TextColumn get profileId =>
+      text().references(Profiles, #id, onDelete: KeyAction.cascade)();
+  TextColumn get effectiveFromDateKey => text()(); // YYYY-MM-DD
+  IntColumn get targetMl => integer()();
+  IntColumn get createdAt => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<String> get customConstraints => ['CHECK (target_ml > 0)'];
+}
+
+/// Per-profile local hydration reminder preferences. Stored locally and never
+/// requires cloud push servers.
+class HydrationReminderSettings extends Table {
+  TextColumn get profileId =>
+      text().references(Profiles, #id, onDelete: KeyAction.cascade)();
+  BoolColumn get enabled => boolean().withDefault(const Constant(false))();
+  IntColumn get startMinute =>
+      integer().withDefault(const Constant(480))(); // 08:00
+  IntColumn get endMinute =>
+      integer().withDefault(const Constant(1200))(); // 20:00
+  IntColumn get frequencyMinutes =>
+      integer().withDefault(const Constant(120))(); // every 2h
+  IntColumn get weekdaysMask =>
+      integer().withDefault(const Constant(127))(); // Mon-Sun (bits 0..6)
+  IntColumn get quietHoursStartMin =>
+      integer().withDefault(const Constant(1320))(); // 22:00
+  IntColumn get quietHoursEndMin =>
+      integer().withDefault(const Constant(420))(); // 07:00
+  IntColumn get lastTimezoneOffsetMin => integer().nullable()();
+  IntColumn get updatedAt => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {profileId};
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (start_minute >= 0 AND start_minute < 1440)',
+    'CHECK (end_minute >= 0 AND end_minute < 1440)',
+    'CHECK (frequency_minutes >= 30 AND frequency_minutes <= 480)',
+    'CHECK (weekdays_mask >= 0 AND weekdays_mask <= 127)',
+    'CHECK (quiet_hours_start_min >= 0 AND quiet_hours_start_min < 1440)',
+    'CHECK (quiet_hours_end_min >= 0 AND quiet_hours_end_min < 1440)',
+  ];
 }
 
 // ---------------------------------------------------------------------------

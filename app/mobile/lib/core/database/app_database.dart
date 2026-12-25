@@ -55,6 +55,8 @@ class DatabaseHealthStatus {
     MealRecords,
     MealEntries,
     HydrationRecords,
+    HydrationGoalHistory,
+    HydrationReminderSettings,
     Exercises,
     WorkoutRecords,
     WorkoutSetRecords,
@@ -149,20 +151,53 @@ class AppDatabase extends _$AppDatabase {
     },
     onUpgrade: (Migrator m, int from, int to) async {
       // Safe forward-only migrations; never destructiveFallback.
-      // Table/column upgrades use DatabaseMigrationRunner when future
-      // schema versions are added (v2+).
       if (to < from) {
         throw const DatabaseFailure(
           DatabaseFailureCode.migrationFailed,
           'Database schema version is newer than this app supports.',
         );
       }
-      // Delegate to migration runner on a raw connection when steps exist.
-      final rawDb = await customSelect('SELECT 1;').get();
-      if (rawDb.isNotEmpty && from != to) {
+      if (from < 2) {
+        await m.createTable(hydrationGoalHistory);
+        await m.createTable(hydrationReminderSettings);
+        // Backfill initial effective-date goal rows from existing profile
+        // settings so historical reports keep each profile's baseline goal.
+        final existingSettings = await customSelect(
+          'SELECT ps.profile_id, ps.daily_hydration_target_ml, p.created_at '
+          'FROM profile_settings ps '
+          'INNER JOIN profiles p ON p.id = ps.profile_id;',
+        ).get();
+        for (final row in existingSettings) {
+          final profileId = row.read<String>('profile_id');
+          final targetMl = row.read<int>('daily_hydration_target_ml');
+          final createdMs = row.read<int>('created_at');
+          final createdDt = DateTime.fromMillisecondsSinceEpoch(
+            createdMs,
+            isUtc: true,
+          );
+          final dateKey =
+              '${createdDt.year.toString().padLeft(4, '0')}-'
+              '${createdDt.month.toString().padLeft(2, '0')}-'
+              '${createdDt.day.toString().padLeft(2, '0')}';
+          await customStatement(
+            'INSERT OR IGNORE INTO hydration_goal_history '
+            '(id, profile_id, effective_from_date_key, target_ml, created_at) '
+            'VALUES (?, ?, ?, ?, ?);',
+            ['seed-goal-$profileId', profileId, dateKey, targetMl, createdMs],
+          );
+        }
+      }
+      if (from < 1 || to > kAscendSchemaVersion) {
         throw DatabaseFailure(
           DatabaseFailureCode.migrationFailed,
           'No production migration registered for v$from -> v$to.',
+        );
+      }
+      final violations = await customSelect('PRAGMA foreign_key_check;').get();
+      if (violations.isNotEmpty) {
+        throw const DatabaseFailure(
+          DatabaseFailureCode.constraintViolation,
+          'Foreign key integrity check failed after schema upgrade.',
         );
       }
     },

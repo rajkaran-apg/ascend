@@ -4257,6 +4257,1039 @@ class HydrationRecordsCompanion extends UpdateCompanion<HydrationRecord> {
   }
 }
 
+class $HydrationGoalHistoryTable extends HydrationGoalHistory
+    with TableInfo<$HydrationGoalHistoryTable, HydrationGoalHistoryData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HydrationGoalHistoryTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES profiles (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _effectiveFromDateKeyMeta =
+      const VerificationMeta('effectiveFromDateKey');
+  @override
+  late final GeneratedColumn<String> effectiveFromDateKey =
+      GeneratedColumn<String>(
+        'effective_from_date_key',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _targetMlMeta = const VerificationMeta(
+    'targetMl',
+  );
+  @override
+  late final GeneratedColumn<int> targetMl = GeneratedColumn<int>(
+    'target_ml',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<int> createdAt = GeneratedColumn<int>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    profileId,
+    effectiveFromDateKey,
+    targetMl,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'hydration_goal_history';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HydrationGoalHistoryData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('effective_from_date_key')) {
+      context.handle(
+        _effectiveFromDateKeyMeta,
+        effectiveFromDateKey.isAcceptableOrUnknown(
+          data['effective_from_date_key']!,
+          _effectiveFromDateKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_effectiveFromDateKeyMeta);
+    }
+    if (data.containsKey('target_ml')) {
+      context.handle(
+        _targetMlMeta,
+        targetMl.isAcceptableOrUnknown(data['target_ml']!, _targetMlMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_targetMlMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  HydrationGoalHistoryData map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HydrationGoalHistoryData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      effectiveFromDateKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}effective_from_date_key'],
+      )!,
+      targetMl: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}target_ml'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $HydrationGoalHistoryTable createAlias(String alias) {
+    return $HydrationGoalHistoryTable(attachedDatabase, alias);
+  }
+}
+
+class HydrationGoalHistoryData extends DataClass
+    implements Insertable<HydrationGoalHistoryData> {
+  final String id;
+  final String profileId;
+  final String effectiveFromDateKey;
+  final int targetMl;
+  final int createdAt;
+  const HydrationGoalHistoryData({
+    required this.id,
+    required this.profileId,
+    required this.effectiveFromDateKey,
+    required this.targetMl,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['profile_id'] = Variable<String>(profileId);
+    map['effective_from_date_key'] = Variable<String>(effectiveFromDateKey);
+    map['target_ml'] = Variable<int>(targetMl);
+    map['created_at'] = Variable<int>(createdAt);
+    return map;
+  }
+
+  HydrationGoalHistoryCompanion toCompanion(bool nullToAbsent) {
+    return HydrationGoalHistoryCompanion(
+      id: Value(id),
+      profileId: Value(profileId),
+      effectiveFromDateKey: Value(effectiveFromDateKey),
+      targetMl: Value(targetMl),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory HydrationGoalHistoryData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HydrationGoalHistoryData(
+      id: serializer.fromJson<String>(json['id']),
+      profileId: serializer.fromJson<String>(json['profileId']),
+      effectiveFromDateKey: serializer.fromJson<String>(
+        json['effectiveFromDateKey'],
+      ),
+      targetMl: serializer.fromJson<int>(json['targetMl']),
+      createdAt: serializer.fromJson<int>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'profileId': serializer.toJson<String>(profileId),
+      'effectiveFromDateKey': serializer.toJson<String>(effectiveFromDateKey),
+      'targetMl': serializer.toJson<int>(targetMl),
+      'createdAt': serializer.toJson<int>(createdAt),
+    };
+  }
+
+  HydrationGoalHistoryData copyWith({
+    String? id,
+    String? profileId,
+    String? effectiveFromDateKey,
+    int? targetMl,
+    int? createdAt,
+  }) => HydrationGoalHistoryData(
+    id: id ?? this.id,
+    profileId: profileId ?? this.profileId,
+    effectiveFromDateKey: effectiveFromDateKey ?? this.effectiveFromDateKey,
+    targetMl: targetMl ?? this.targetMl,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  HydrationGoalHistoryData copyWithCompanion(
+    HydrationGoalHistoryCompanion data,
+  ) {
+    return HydrationGoalHistoryData(
+      id: data.id.present ? data.id.value : this.id,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      effectiveFromDateKey: data.effectiveFromDateKey.present
+          ? data.effectiveFromDateKey.value
+          : this.effectiveFromDateKey,
+      targetMl: data.targetMl.present ? data.targetMl.value : this.targetMl,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HydrationGoalHistoryData(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('effectiveFromDateKey: $effectiveFromDateKey, ')
+          ..write('targetMl: $targetMl, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, profileId, effectiveFromDateKey, targetMl, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HydrationGoalHistoryData &&
+          other.id == this.id &&
+          other.profileId == this.profileId &&
+          other.effectiveFromDateKey == this.effectiveFromDateKey &&
+          other.targetMl == this.targetMl &&
+          other.createdAt == this.createdAt);
+}
+
+class HydrationGoalHistoryCompanion
+    extends UpdateCompanion<HydrationGoalHistoryData> {
+  final Value<String> id;
+  final Value<String> profileId;
+  final Value<String> effectiveFromDateKey;
+  final Value<int> targetMl;
+  final Value<int> createdAt;
+  final Value<int> rowid;
+  const HydrationGoalHistoryCompanion({
+    this.id = const Value.absent(),
+    this.profileId = const Value.absent(),
+    this.effectiveFromDateKey = const Value.absent(),
+    this.targetMl = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HydrationGoalHistoryCompanion.insert({
+    required String id,
+    required String profileId,
+    required String effectiveFromDateKey,
+    required int targetMl,
+    required int createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       profileId = Value(profileId),
+       effectiveFromDateKey = Value(effectiveFromDateKey),
+       targetMl = Value(targetMl),
+       createdAt = Value(createdAt);
+  static Insertable<HydrationGoalHistoryData> custom({
+    Expression<String>? id,
+    Expression<String>? profileId,
+    Expression<String>? effectiveFromDateKey,
+    Expression<int>? targetMl,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (profileId != null) 'profile_id': profileId,
+      if (effectiveFromDateKey != null)
+        'effective_from_date_key': effectiveFromDateKey,
+      if (targetMl != null) 'target_ml': targetMl,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HydrationGoalHistoryCompanion copyWith({
+    Value<String>? id,
+    Value<String>? profileId,
+    Value<String>? effectiveFromDateKey,
+    Value<int>? targetMl,
+    Value<int>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return HydrationGoalHistoryCompanion(
+      id: id ?? this.id,
+      profileId: profileId ?? this.profileId,
+      effectiveFromDateKey: effectiveFromDateKey ?? this.effectiveFromDateKey,
+      targetMl: targetMl ?? this.targetMl,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (effectiveFromDateKey.present) {
+      map['effective_from_date_key'] = Variable<String>(
+        effectiveFromDateKey.value,
+      );
+    }
+    if (targetMl.present) {
+      map['target_ml'] = Variable<int>(targetMl.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HydrationGoalHistoryCompanion(')
+          ..write('id: $id, ')
+          ..write('profileId: $profileId, ')
+          ..write('effectiveFromDateKey: $effectiveFromDateKey, ')
+          ..write('targetMl: $targetMl, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $HydrationReminderSettingsTable extends HydrationReminderSettings
+    with TableInfo<$HydrationReminderSettingsTable, HydrationReminderSetting> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HydrationReminderSettingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES profiles (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _enabledMeta = const VerificationMeta(
+    'enabled',
+  );
+  @override
+  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
+    'enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _startMinuteMeta = const VerificationMeta(
+    'startMinute',
+  );
+  @override
+  late final GeneratedColumn<int> startMinute = GeneratedColumn<int>(
+    'start_minute',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(480),
+  );
+  static const VerificationMeta _endMinuteMeta = const VerificationMeta(
+    'endMinute',
+  );
+  @override
+  late final GeneratedColumn<int> endMinute = GeneratedColumn<int>(
+    'end_minute',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1200),
+  );
+  static const VerificationMeta _frequencyMinutesMeta = const VerificationMeta(
+    'frequencyMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> frequencyMinutes = GeneratedColumn<int>(
+    'frequency_minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(120),
+  );
+  static const VerificationMeta _weekdaysMaskMeta = const VerificationMeta(
+    'weekdaysMask',
+  );
+  @override
+  late final GeneratedColumn<int> weekdaysMask = GeneratedColumn<int>(
+    'weekdays_mask',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(127),
+  );
+  static const VerificationMeta _quietHoursStartMinMeta =
+      const VerificationMeta('quietHoursStartMin');
+  @override
+  late final GeneratedColumn<int> quietHoursStartMin = GeneratedColumn<int>(
+    'quiet_hours_start_min',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1320),
+  );
+  static const VerificationMeta _quietHoursEndMinMeta = const VerificationMeta(
+    'quietHoursEndMin',
+  );
+  @override
+  late final GeneratedColumn<int> quietHoursEndMin = GeneratedColumn<int>(
+    'quiet_hours_end_min',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(420),
+  );
+  static const VerificationMeta _lastTimezoneOffsetMinMeta =
+      const VerificationMeta('lastTimezoneOffsetMin');
+  @override
+  late final GeneratedColumn<int> lastTimezoneOffsetMin = GeneratedColumn<int>(
+    'last_timezone_offset_min',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAt = GeneratedColumn<int>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    profileId,
+    enabled,
+    startMinute,
+    endMinute,
+    frequencyMinutes,
+    weekdaysMask,
+    quietHoursStartMin,
+    quietHoursEndMin,
+    lastTimezoneOffsetMin,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'hydration_reminder_settings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HydrationReminderSetting> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('enabled')) {
+      context.handle(
+        _enabledMeta,
+        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
+      );
+    }
+    if (data.containsKey('start_minute')) {
+      context.handle(
+        _startMinuteMeta,
+        startMinute.isAcceptableOrUnknown(
+          data['start_minute']!,
+          _startMinuteMeta,
+        ),
+      );
+    }
+    if (data.containsKey('end_minute')) {
+      context.handle(
+        _endMinuteMeta,
+        endMinute.isAcceptableOrUnknown(data['end_minute']!, _endMinuteMeta),
+      );
+    }
+    if (data.containsKey('frequency_minutes')) {
+      context.handle(
+        _frequencyMinutesMeta,
+        frequencyMinutes.isAcceptableOrUnknown(
+          data['frequency_minutes']!,
+          _frequencyMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('weekdays_mask')) {
+      context.handle(
+        _weekdaysMaskMeta,
+        weekdaysMask.isAcceptableOrUnknown(
+          data['weekdays_mask']!,
+          _weekdaysMaskMeta,
+        ),
+      );
+    }
+    if (data.containsKey('quiet_hours_start_min')) {
+      context.handle(
+        _quietHoursStartMinMeta,
+        quietHoursStartMin.isAcceptableOrUnknown(
+          data['quiet_hours_start_min']!,
+          _quietHoursStartMinMeta,
+        ),
+      );
+    }
+    if (data.containsKey('quiet_hours_end_min')) {
+      context.handle(
+        _quietHoursEndMinMeta,
+        quietHoursEndMin.isAcceptableOrUnknown(
+          data['quiet_hours_end_min']!,
+          _quietHoursEndMinMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_timezone_offset_min')) {
+      context.handle(
+        _lastTimezoneOffsetMinMeta,
+        lastTimezoneOffsetMin.isAcceptableOrUnknown(
+          data['last_timezone_offset_min']!,
+          _lastTimezoneOffsetMinMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {profileId};
+  @override
+  HydrationReminderSetting map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HydrationReminderSetting(
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      enabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}enabled'],
+      )!,
+      startMinute: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}start_minute'],
+      )!,
+      endMinute: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}end_minute'],
+      )!,
+      frequencyMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}frequency_minutes'],
+      )!,
+      weekdaysMask: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weekdays_mask'],
+      )!,
+      quietHoursStartMin: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quiet_hours_start_min'],
+      )!,
+      quietHoursEndMin: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quiet_hours_end_min'],
+      )!,
+      lastTimezoneOffsetMin: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_timezone_offset_min'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $HydrationReminderSettingsTable createAlias(String alias) {
+    return $HydrationReminderSettingsTable(attachedDatabase, alias);
+  }
+}
+
+class HydrationReminderSetting extends DataClass
+    implements Insertable<HydrationReminderSetting> {
+  final String profileId;
+  final bool enabled;
+  final int startMinute;
+  final int endMinute;
+  final int frequencyMinutes;
+  final int weekdaysMask;
+  final int quietHoursStartMin;
+  final int quietHoursEndMin;
+  final int? lastTimezoneOffsetMin;
+  final int updatedAt;
+  const HydrationReminderSetting({
+    required this.profileId,
+    required this.enabled,
+    required this.startMinute,
+    required this.endMinute,
+    required this.frequencyMinutes,
+    required this.weekdaysMask,
+    required this.quietHoursStartMin,
+    required this.quietHoursEndMin,
+    this.lastTimezoneOffsetMin,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['profile_id'] = Variable<String>(profileId);
+    map['enabled'] = Variable<bool>(enabled);
+    map['start_minute'] = Variable<int>(startMinute);
+    map['end_minute'] = Variable<int>(endMinute);
+    map['frequency_minutes'] = Variable<int>(frequencyMinutes);
+    map['weekdays_mask'] = Variable<int>(weekdaysMask);
+    map['quiet_hours_start_min'] = Variable<int>(quietHoursStartMin);
+    map['quiet_hours_end_min'] = Variable<int>(quietHoursEndMin);
+    if (!nullToAbsent || lastTimezoneOffsetMin != null) {
+      map['last_timezone_offset_min'] = Variable<int>(lastTimezoneOffsetMin);
+    }
+    map['updated_at'] = Variable<int>(updatedAt);
+    return map;
+  }
+
+  HydrationReminderSettingsCompanion toCompanion(bool nullToAbsent) {
+    return HydrationReminderSettingsCompanion(
+      profileId: Value(profileId),
+      enabled: Value(enabled),
+      startMinute: Value(startMinute),
+      endMinute: Value(endMinute),
+      frequencyMinutes: Value(frequencyMinutes),
+      weekdaysMask: Value(weekdaysMask),
+      quietHoursStartMin: Value(quietHoursStartMin),
+      quietHoursEndMin: Value(quietHoursEndMin),
+      lastTimezoneOffsetMin: lastTimezoneOffsetMin == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastTimezoneOffsetMin),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory HydrationReminderSetting.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HydrationReminderSetting(
+      profileId: serializer.fromJson<String>(json['profileId']),
+      enabled: serializer.fromJson<bool>(json['enabled']),
+      startMinute: serializer.fromJson<int>(json['startMinute']),
+      endMinute: serializer.fromJson<int>(json['endMinute']),
+      frequencyMinutes: serializer.fromJson<int>(json['frequencyMinutes']),
+      weekdaysMask: serializer.fromJson<int>(json['weekdaysMask']),
+      quietHoursStartMin: serializer.fromJson<int>(json['quietHoursStartMin']),
+      quietHoursEndMin: serializer.fromJson<int>(json['quietHoursEndMin']),
+      lastTimezoneOffsetMin: serializer.fromJson<int?>(
+        json['lastTimezoneOffsetMin'],
+      ),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'profileId': serializer.toJson<String>(profileId),
+      'enabled': serializer.toJson<bool>(enabled),
+      'startMinute': serializer.toJson<int>(startMinute),
+      'endMinute': serializer.toJson<int>(endMinute),
+      'frequencyMinutes': serializer.toJson<int>(frequencyMinutes),
+      'weekdaysMask': serializer.toJson<int>(weekdaysMask),
+      'quietHoursStartMin': serializer.toJson<int>(quietHoursStartMin),
+      'quietHoursEndMin': serializer.toJson<int>(quietHoursEndMin),
+      'lastTimezoneOffsetMin': serializer.toJson<int?>(lastTimezoneOffsetMin),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+    };
+  }
+
+  HydrationReminderSetting copyWith({
+    String? profileId,
+    bool? enabled,
+    int? startMinute,
+    int? endMinute,
+    int? frequencyMinutes,
+    int? weekdaysMask,
+    int? quietHoursStartMin,
+    int? quietHoursEndMin,
+    Value<int?> lastTimezoneOffsetMin = const Value.absent(),
+    int? updatedAt,
+  }) => HydrationReminderSetting(
+    profileId: profileId ?? this.profileId,
+    enabled: enabled ?? this.enabled,
+    startMinute: startMinute ?? this.startMinute,
+    endMinute: endMinute ?? this.endMinute,
+    frequencyMinutes: frequencyMinutes ?? this.frequencyMinutes,
+    weekdaysMask: weekdaysMask ?? this.weekdaysMask,
+    quietHoursStartMin: quietHoursStartMin ?? this.quietHoursStartMin,
+    quietHoursEndMin: quietHoursEndMin ?? this.quietHoursEndMin,
+    lastTimezoneOffsetMin: lastTimezoneOffsetMin.present
+        ? lastTimezoneOffsetMin.value
+        : this.lastTimezoneOffsetMin,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  HydrationReminderSetting copyWithCompanion(
+    HydrationReminderSettingsCompanion data,
+  ) {
+    return HydrationReminderSetting(
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      enabled: data.enabled.present ? data.enabled.value : this.enabled,
+      startMinute: data.startMinute.present
+          ? data.startMinute.value
+          : this.startMinute,
+      endMinute: data.endMinute.present ? data.endMinute.value : this.endMinute,
+      frequencyMinutes: data.frequencyMinutes.present
+          ? data.frequencyMinutes.value
+          : this.frequencyMinutes,
+      weekdaysMask: data.weekdaysMask.present
+          ? data.weekdaysMask.value
+          : this.weekdaysMask,
+      quietHoursStartMin: data.quietHoursStartMin.present
+          ? data.quietHoursStartMin.value
+          : this.quietHoursStartMin,
+      quietHoursEndMin: data.quietHoursEndMin.present
+          ? data.quietHoursEndMin.value
+          : this.quietHoursEndMin,
+      lastTimezoneOffsetMin: data.lastTimezoneOffsetMin.present
+          ? data.lastTimezoneOffsetMin.value
+          : this.lastTimezoneOffsetMin,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HydrationReminderSetting(')
+          ..write('profileId: $profileId, ')
+          ..write('enabled: $enabled, ')
+          ..write('startMinute: $startMinute, ')
+          ..write('endMinute: $endMinute, ')
+          ..write('frequencyMinutes: $frequencyMinutes, ')
+          ..write('weekdaysMask: $weekdaysMask, ')
+          ..write('quietHoursStartMin: $quietHoursStartMin, ')
+          ..write('quietHoursEndMin: $quietHoursEndMin, ')
+          ..write('lastTimezoneOffsetMin: $lastTimezoneOffsetMin, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    profileId,
+    enabled,
+    startMinute,
+    endMinute,
+    frequencyMinutes,
+    weekdaysMask,
+    quietHoursStartMin,
+    quietHoursEndMin,
+    lastTimezoneOffsetMin,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HydrationReminderSetting &&
+          other.profileId == this.profileId &&
+          other.enabled == this.enabled &&
+          other.startMinute == this.startMinute &&
+          other.endMinute == this.endMinute &&
+          other.frequencyMinutes == this.frequencyMinutes &&
+          other.weekdaysMask == this.weekdaysMask &&
+          other.quietHoursStartMin == this.quietHoursStartMin &&
+          other.quietHoursEndMin == this.quietHoursEndMin &&
+          other.lastTimezoneOffsetMin == this.lastTimezoneOffsetMin &&
+          other.updatedAt == this.updatedAt);
+}
+
+class HydrationReminderSettingsCompanion
+    extends UpdateCompanion<HydrationReminderSetting> {
+  final Value<String> profileId;
+  final Value<bool> enabled;
+  final Value<int> startMinute;
+  final Value<int> endMinute;
+  final Value<int> frequencyMinutes;
+  final Value<int> weekdaysMask;
+  final Value<int> quietHoursStartMin;
+  final Value<int> quietHoursEndMin;
+  final Value<int?> lastTimezoneOffsetMin;
+  final Value<int> updatedAt;
+  final Value<int> rowid;
+  const HydrationReminderSettingsCompanion({
+    this.profileId = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.startMinute = const Value.absent(),
+    this.endMinute = const Value.absent(),
+    this.frequencyMinutes = const Value.absent(),
+    this.weekdaysMask = const Value.absent(),
+    this.quietHoursStartMin = const Value.absent(),
+    this.quietHoursEndMin = const Value.absent(),
+    this.lastTimezoneOffsetMin = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HydrationReminderSettingsCompanion.insert({
+    required String profileId,
+    this.enabled = const Value.absent(),
+    this.startMinute = const Value.absent(),
+    this.endMinute = const Value.absent(),
+    this.frequencyMinutes = const Value.absent(),
+    this.weekdaysMask = const Value.absent(),
+    this.quietHoursStartMin = const Value.absent(),
+    this.quietHoursEndMin = const Value.absent(),
+    this.lastTimezoneOffsetMin = const Value.absent(),
+    required int updatedAt,
+    this.rowid = const Value.absent(),
+  }) : profileId = Value(profileId),
+       updatedAt = Value(updatedAt);
+  static Insertable<HydrationReminderSetting> custom({
+    Expression<String>? profileId,
+    Expression<bool>? enabled,
+    Expression<int>? startMinute,
+    Expression<int>? endMinute,
+    Expression<int>? frequencyMinutes,
+    Expression<int>? weekdaysMask,
+    Expression<int>? quietHoursStartMin,
+    Expression<int>? quietHoursEndMin,
+    Expression<int>? lastTimezoneOffsetMin,
+    Expression<int>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (profileId != null) 'profile_id': profileId,
+      if (enabled != null) 'enabled': enabled,
+      if (startMinute != null) 'start_minute': startMinute,
+      if (endMinute != null) 'end_minute': endMinute,
+      if (frequencyMinutes != null) 'frequency_minutes': frequencyMinutes,
+      if (weekdaysMask != null) 'weekdays_mask': weekdaysMask,
+      if (quietHoursStartMin != null)
+        'quiet_hours_start_min': quietHoursStartMin,
+      if (quietHoursEndMin != null) 'quiet_hours_end_min': quietHoursEndMin,
+      if (lastTimezoneOffsetMin != null)
+        'last_timezone_offset_min': lastTimezoneOffsetMin,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HydrationReminderSettingsCompanion copyWith({
+    Value<String>? profileId,
+    Value<bool>? enabled,
+    Value<int>? startMinute,
+    Value<int>? endMinute,
+    Value<int>? frequencyMinutes,
+    Value<int>? weekdaysMask,
+    Value<int>? quietHoursStartMin,
+    Value<int>? quietHoursEndMin,
+    Value<int?>? lastTimezoneOffsetMin,
+    Value<int>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return HydrationReminderSettingsCompanion(
+      profileId: profileId ?? this.profileId,
+      enabled: enabled ?? this.enabled,
+      startMinute: startMinute ?? this.startMinute,
+      endMinute: endMinute ?? this.endMinute,
+      frequencyMinutes: frequencyMinutes ?? this.frequencyMinutes,
+      weekdaysMask: weekdaysMask ?? this.weekdaysMask,
+      quietHoursStartMin: quietHoursStartMin ?? this.quietHoursStartMin,
+      quietHoursEndMin: quietHoursEndMin ?? this.quietHoursEndMin,
+      lastTimezoneOffsetMin:
+          lastTimezoneOffsetMin ?? this.lastTimezoneOffsetMin,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (enabled.present) {
+      map['enabled'] = Variable<bool>(enabled.value);
+    }
+    if (startMinute.present) {
+      map['start_minute'] = Variable<int>(startMinute.value);
+    }
+    if (endMinute.present) {
+      map['end_minute'] = Variable<int>(endMinute.value);
+    }
+    if (frequencyMinutes.present) {
+      map['frequency_minutes'] = Variable<int>(frequencyMinutes.value);
+    }
+    if (weekdaysMask.present) {
+      map['weekdays_mask'] = Variable<int>(weekdaysMask.value);
+    }
+    if (quietHoursStartMin.present) {
+      map['quiet_hours_start_min'] = Variable<int>(quietHoursStartMin.value);
+    }
+    if (quietHoursEndMin.present) {
+      map['quiet_hours_end_min'] = Variable<int>(quietHoursEndMin.value);
+    }
+    if (lastTimezoneOffsetMin.present) {
+      map['last_timezone_offset_min'] = Variable<int>(
+        lastTimezoneOffsetMin.value,
+      );
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HydrationReminderSettingsCompanion(')
+          ..write('profileId: $profileId, ')
+          ..write('enabled: $enabled, ')
+          ..write('startMinute: $startMinute, ')
+          ..write('endMinute: $endMinute, ')
+          ..write('frequencyMinutes: $frequencyMinutes, ')
+          ..write('weekdaysMask: $weekdaysMask, ')
+          ..write('quietHoursStartMin: $quietHoursStartMin, ')
+          ..write('quietHoursEndMin: $quietHoursEndMin, ')
+          ..write('lastTimezoneOffsetMin: $lastTimezoneOffsetMin, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $ExercisesTable extends Exercises
     with TableInfo<$ExercisesTable, Exercise> {
   @override
@@ -8961,6 +9994,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $HydrationRecordsTable hydrationRecords = $HydrationRecordsTable(
     this,
   );
+  late final $HydrationGoalHistoryTable hydrationGoalHistory =
+      $HydrationGoalHistoryTable(this);
+  late final $HydrationReminderSettingsTable hydrationReminderSettings =
+      $HydrationReminderSettingsTable(this);
   late final $ExercisesTable exercises = $ExercisesTable(this);
   late final $WorkoutRecordsTable workoutRecords = $WorkoutRecordsTable(this);
   late final $WorkoutSetRecordsTable workoutSetRecords =
@@ -8993,6 +10030,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final Index idxHydrationProfileDate = Index(
     'idx_hydration_profile_date',
     'CREATE INDEX idx_hydration_profile_date ON hydration_records (profile_id, local_date_key)',
+  );
+  late final Index idxHydrationGoalsProfileDate = Index(
+    'idx_hydration_goals_profile_date',
+    'CREATE UNIQUE INDEX idx_hydration_goals_profile_date ON hydration_goal_history (profile_id, effective_from_date_key)',
   );
   late final Index idxExercisesProfile = Index(
     'idx_exercises_profile',
@@ -9029,6 +10070,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     mealRecords,
     mealEntries,
     hydrationRecords,
+    hydrationGoalHistory,
+    hydrationReminderSettings,
     exercises,
     workoutRecords,
     workoutSetRecords,
@@ -9042,6 +10085,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxMealRecordsProfileDate,
     idxMealEntriesProfileMeal,
     idxHydrationProfileDate,
+    idxHydrationGoalsProfileDate,
     idxExercisesProfile,
     idxWorkoutsProfileDate,
     idxWorkoutSetsProfileWorkout,
@@ -9099,6 +10143,22 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('hydration_records', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'profiles',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('hydration_goal_history', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'profiles',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [
+        TableUpdate('hydration_reminder_settings', kind: UpdateKind.delete),
+      ],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
@@ -9295,6 +10355,56 @@ final class $$ProfilesTableReferences
 
     final cache = $_typedResult.readTableOrNull(
       _hydrationRecordsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $HydrationGoalHistoryTable,
+    List<HydrationGoalHistoryData>
+  >
+  _hydrationGoalHistoryRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.hydrationGoalHistory,
+        aliasName: 'profiles__id__hydration_goal_history__profile_id',
+      );
+
+  $$HydrationGoalHistoryTableProcessedTableManager
+  get hydrationGoalHistoryRefs {
+    final manager = $$HydrationGoalHistoryTableTableManager(
+      $_db,
+      $_db.hydrationGoalHistory,
+    ).filter((f) => f.profileId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _hydrationGoalHistoryRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $HydrationReminderSettingsTable,
+    List<HydrationReminderSetting>
+  >
+  _hydrationReminderSettingsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.hydrationReminderSettings,
+        aliasName: 'profiles__id__hydration_reminder_settings__profile_id',
+      );
+
+  $$HydrationReminderSettingsTableProcessedTableManager
+  get hydrationReminderSettingsRefs {
+    final manager = $$HydrationReminderSettingsTableTableManager(
+      $_db,
+      $_db.hydrationReminderSettings,
+    ).filter((f) => f.profileId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _hydrationReminderSettingsRefsTable($_db),
     );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
@@ -9628,6 +10738,58 @@ class $$ProfilesTableFilterComposer
                 $removeJoinBuilderFromRootComposer,
           ),
     );
+    return f(composer);
+  }
+
+  Expression<bool> hydrationGoalHistoryRefs(
+    Expression<bool> Function($$HydrationGoalHistoryTableFilterComposer f) f,
+  ) {
+    final $$HydrationGoalHistoryTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.hydrationGoalHistory,
+      getReferencedColumn: (t) => t.profileId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$HydrationGoalHistoryTableFilterComposer(
+            $db: $db,
+            $table: $db.hydrationGoalHistory,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> hydrationReminderSettingsRefs(
+    Expression<bool> Function($$HydrationReminderSettingsTableFilterComposer f)
+    f,
+  ) {
+    final $$HydrationReminderSettingsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.hydrationReminderSettings,
+          getReferencedColumn: (t) => t.profileId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$HydrationReminderSettingsTableFilterComposer(
+                $db: $db,
+                $table: $db.hydrationReminderSettings,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
     return f(composer);
   }
 
@@ -10043,6 +11205,59 @@ class $$ProfilesTableAnnotationComposer
     return f(composer);
   }
 
+  Expression<T> hydrationGoalHistoryRefs<T extends Object>(
+    Expression<T> Function($$HydrationGoalHistoryTableAnnotationComposer a) f,
+  ) {
+    final $$HydrationGoalHistoryTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.hydrationGoalHistory,
+          getReferencedColumn: (t) => t.profileId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$HydrationGoalHistoryTableAnnotationComposer(
+                $db: $db,
+                $table: $db.hydrationGoalHistory,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> hydrationReminderSettingsRefs<T extends Object>(
+    Expression<T> Function($$HydrationReminderSettingsTableAnnotationComposer a)
+    f,
+  ) {
+    final $$HydrationReminderSettingsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.hydrationReminderSettings,
+          getReferencedColumn: (t) => t.profileId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$HydrationReminderSettingsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.hydrationReminderSettings,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
   Expression<T> exercisesRefs<T extends Object>(
     Expression<T> Function($$ExercisesTableAnnotationComposer a) f,
   ) {
@@ -10243,6 +11458,8 @@ class $$ProfilesTableTableManager
             bool mealRecordsRefs,
             bool mealEntriesRefs,
             bool hydrationRecordsRefs,
+            bool hydrationGoalHistoryRefs,
+            bool hydrationReminderSettingsRefs,
             bool exercisesRefs,
             bool workoutRecordsRefs,
             bool workoutSetRecordsRefs,
@@ -10330,6 +11547,8 @@ class $$ProfilesTableTableManager
                 mealRecordsRefs = false,
                 mealEntriesRefs = false,
                 hydrationRecordsRefs = false,
+                hydrationGoalHistoryRefs = false,
+                hydrationReminderSettingsRefs = false,
                 exercisesRefs = false,
                 workoutRecordsRefs = false,
                 workoutSetRecordsRefs = false,
@@ -10346,6 +11565,9 @@ class $$ProfilesTableTableManager
                     if (mealRecordsRefs) db.mealRecords,
                     if (mealEntriesRefs) db.mealEntries,
                     if (hydrationRecordsRefs) db.hydrationRecords,
+                    if (hydrationGoalHistoryRefs) db.hydrationGoalHistory,
+                    if (hydrationReminderSettingsRefs)
+                      db.hydrationReminderSettings,
                     if (exercisesRefs) db.exercises,
                     if (workoutRecordsRefs) db.workoutRecords,
                     if (workoutSetRecordsRefs) db.workoutSetRecords,
@@ -10454,6 +11676,46 @@ class $$ProfilesTableTableManager
                                 table,
                                 p0,
                               ).hydrationRecordsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'profile_id',
+                          typedResults: items,
+                        ),
+                      if (hydrationGoalHistoryRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Profile,
+                          $ProfilesTable,
+                          HydrationGoalHistoryData,
+                          $HydrationGoalHistoryTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProfilesTableReferences
+                              ._hydrationGoalHistoryRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProfilesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).hydrationGoalHistoryRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'profile_id',
+                          typedResults: items,
+                        ),
+                      if (hydrationReminderSettingsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Profile,
+                          $ProfilesTable,
+                          HydrationReminderSetting,
+                          $HydrationReminderSettingsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProfilesTableReferences
+                              ._hydrationReminderSettingsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProfilesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).hydrationReminderSettingsRefs,
                           currentColumn: 'id',
                           referencedColumn: 'profile_id',
                           typedResults: items,
@@ -10624,6 +11886,8 @@ typedef $$ProfilesTableProcessedTableManager =
         bool mealRecordsRefs,
         bool mealEntriesRefs,
         bool hydrationRecordsRefs,
+        bool hydrationGoalHistoryRefs,
+        bool hydrationReminderSettingsRefs,
         bool exercisesRefs,
         bool workoutRecordsRefs,
         bool workoutSetRecordsRefs,
@@ -13271,6 +14535,793 @@ typedef $$HydrationRecordsTableProcessedTableManager =
       $$HydrationRecordsTableUpdateCompanionBuilder,
       (HydrationRecord, $$HydrationRecordsTableReferences),
       HydrationRecord,
+      PrefetchHooks Function({bool profileId})
+    >;
+typedef $$HydrationGoalHistoryTableCreateCompanionBuilder =
+    HydrationGoalHistoryCompanion Function({
+      required String id,
+      required String profileId,
+      required String effectiveFromDateKey,
+      required int targetMl,
+      required int createdAt,
+      Value<int> rowid,
+    });
+typedef $$HydrationGoalHistoryTableUpdateCompanionBuilder =
+    HydrationGoalHistoryCompanion Function({
+      Value<String> id,
+      Value<String> profileId,
+      Value<String> effectiveFromDateKey,
+      Value<int> targetMl,
+      Value<int> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$HydrationGoalHistoryTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $HydrationGoalHistoryTable,
+          HydrationGoalHistoryData
+        > {
+  $$HydrationGoalHistoryTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ProfilesTable _profileIdTable(_$AppDatabase db) => db.profiles
+      .createAlias('hydration_goal_history__profile_id__profiles__id');
+
+  $$ProfilesTableProcessedTableManager get profileId {
+    final $_column = $_itemColumn<String>('profile_id')!;
+
+    final manager = $$ProfilesTableTableManager(
+      $_db,
+      $_db.profiles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_profileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$HydrationGoalHistoryTableFilterComposer
+    extends Composer<_$AppDatabase, $HydrationGoalHistoryTable> {
+  $$HydrationGoalHistoryTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get effectiveFromDateKey => $composableBuilder(
+    column: $table.effectiveFromDateKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get targetMl => $composableBuilder(
+    column: $table.targetMl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProfilesTableFilterComposer get profileId {
+    final $$ProfilesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableFilterComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HydrationGoalHistoryTableOrderingComposer
+    extends Composer<_$AppDatabase, $HydrationGoalHistoryTable> {
+  $$HydrationGoalHistoryTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get effectiveFromDateKey => $composableBuilder(
+    column: $table.effectiveFromDateKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get targetMl => $composableBuilder(
+    column: $table.targetMl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProfilesTableOrderingComposer get profileId {
+    final $$ProfilesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableOrderingComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HydrationGoalHistoryTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HydrationGoalHistoryTable> {
+  $$HydrationGoalHistoryTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get effectiveFromDateKey => $composableBuilder(
+    column: $table.effectiveFromDateKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get targetMl =>
+      $composableBuilder(column: $table.targetMl, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$ProfilesTableAnnotationComposer get profileId {
+    final $$ProfilesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HydrationGoalHistoryTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HydrationGoalHistoryTable,
+          HydrationGoalHistoryData,
+          $$HydrationGoalHistoryTableFilterComposer,
+          $$HydrationGoalHistoryTableOrderingComposer,
+          $$HydrationGoalHistoryTableAnnotationComposer,
+          $$HydrationGoalHistoryTableCreateCompanionBuilder,
+          $$HydrationGoalHistoryTableUpdateCompanionBuilder,
+          (HydrationGoalHistoryData, $$HydrationGoalHistoryTableReferences),
+          HydrationGoalHistoryData,
+          PrefetchHooks Function({bool profileId})
+        > {
+  $$HydrationGoalHistoryTableTableManager(
+    _$AppDatabase db,
+    $HydrationGoalHistoryTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HydrationGoalHistoryTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HydrationGoalHistoryTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$HydrationGoalHistoryTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> profileId = const Value.absent(),
+                Value<String> effectiveFromDateKey = const Value.absent(),
+                Value<int> targetMl = const Value.absent(),
+                Value<int> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HydrationGoalHistoryCompanion(
+                id: id,
+                profileId: profileId,
+                effectiveFromDateKey: effectiveFromDateKey,
+                targetMl: targetMl,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String profileId,
+                required String effectiveFromDateKey,
+                required int targetMl,
+                required int createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => HydrationGoalHistoryCompanion.insert(
+                id: id,
+                profileId: profileId,
+                effectiveFromDateKey: effectiveFromDateKey,
+                targetMl: targetMl,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $HydrationGoalHistoryTable,
+                    HydrationGoalHistoryData
+                  >(table),
+                  $$HydrationGoalHistoryTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({profileId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (profileId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.profileId,
+                        referencedTable: $$HydrationGoalHistoryTableReferences
+                            ._profileIdTable(db),
+                        referencedColumn: $$HydrationGoalHistoryTableReferences
+                            ._profileIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$HydrationGoalHistoryTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HydrationGoalHistoryTable,
+      HydrationGoalHistoryData,
+      $$HydrationGoalHistoryTableFilterComposer,
+      $$HydrationGoalHistoryTableOrderingComposer,
+      $$HydrationGoalHistoryTableAnnotationComposer,
+      $$HydrationGoalHistoryTableCreateCompanionBuilder,
+      $$HydrationGoalHistoryTableUpdateCompanionBuilder,
+      (HydrationGoalHistoryData, $$HydrationGoalHistoryTableReferences),
+      HydrationGoalHistoryData,
+      PrefetchHooks Function({bool profileId})
+    >;
+typedef $$HydrationReminderSettingsTableCreateCompanionBuilder =
+    HydrationReminderSettingsCompanion Function({
+      required String profileId,
+      Value<bool> enabled,
+      Value<int> startMinute,
+      Value<int> endMinute,
+      Value<int> frequencyMinutes,
+      Value<int> weekdaysMask,
+      Value<int> quietHoursStartMin,
+      Value<int> quietHoursEndMin,
+      Value<int?> lastTimezoneOffsetMin,
+      required int updatedAt,
+      Value<int> rowid,
+    });
+typedef $$HydrationReminderSettingsTableUpdateCompanionBuilder =
+    HydrationReminderSettingsCompanion Function({
+      Value<String> profileId,
+      Value<bool> enabled,
+      Value<int> startMinute,
+      Value<int> endMinute,
+      Value<int> frequencyMinutes,
+      Value<int> weekdaysMask,
+      Value<int> quietHoursStartMin,
+      Value<int> quietHoursEndMin,
+      Value<int?> lastTimezoneOffsetMin,
+      Value<int> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$HydrationReminderSettingsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $HydrationReminderSettingsTable,
+          HydrationReminderSetting
+        > {
+  $$HydrationReminderSettingsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ProfilesTable _profileIdTable(_$AppDatabase db) => db.profiles
+      .createAlias('hydration_reminder_settings__profile_id__profiles__id');
+
+  $$ProfilesTableProcessedTableManager get profileId {
+    final $_column = $_itemColumn<String>('profile_id')!;
+
+    final manager = $$ProfilesTableTableManager(
+      $_db,
+      $_db.profiles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_profileIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$HydrationReminderSettingsTableFilterComposer
+    extends Composer<_$AppDatabase, $HydrationReminderSettingsTable> {
+  $$HydrationReminderSettingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get startMinute => $composableBuilder(
+    column: $table.startMinute,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get endMinute => $composableBuilder(
+    column: $table.endMinute,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get frequencyMinutes => $composableBuilder(
+    column: $table.frequencyMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weekdaysMask => $composableBuilder(
+    column: $table.weekdaysMask,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quietHoursStartMin => $composableBuilder(
+    column: $table.quietHoursStartMin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quietHoursEndMin => $composableBuilder(
+    column: $table.quietHoursEndMin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastTimezoneOffsetMin => $composableBuilder(
+    column: $table.lastTimezoneOffsetMin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProfilesTableFilterComposer get profileId {
+    final $$ProfilesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableFilterComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HydrationReminderSettingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $HydrationReminderSettingsTable> {
+  $$HydrationReminderSettingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startMinute => $composableBuilder(
+    column: $table.startMinute,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get endMinute => $composableBuilder(
+    column: $table.endMinute,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get frequencyMinutes => $composableBuilder(
+    column: $table.frequencyMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weekdaysMask => $composableBuilder(
+    column: $table.weekdaysMask,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quietHoursStartMin => $composableBuilder(
+    column: $table.quietHoursStartMin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quietHoursEndMin => $composableBuilder(
+    column: $table.quietHoursEndMin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastTimezoneOffsetMin => $composableBuilder(
+    column: $table.lastTimezoneOffsetMin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProfilesTableOrderingComposer get profileId {
+    final $$ProfilesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableOrderingComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HydrationReminderSettingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HydrationReminderSettingsTable> {
+  $$HydrationReminderSettingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<bool> get enabled =>
+      $composableBuilder(column: $table.enabled, builder: (column) => column);
+
+  GeneratedColumn<int> get startMinute => $composableBuilder(
+    column: $table.startMinute,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get endMinute =>
+      $composableBuilder(column: $table.endMinute, builder: (column) => column);
+
+  GeneratedColumn<int> get frequencyMinutes => $composableBuilder(
+    column: $table.frequencyMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get weekdaysMask => $composableBuilder(
+    column: $table.weekdaysMask,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get quietHoursStartMin => $composableBuilder(
+    column: $table.quietHoursStartMin,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get quietHoursEndMin => $composableBuilder(
+    column: $table.quietHoursEndMin,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastTimezoneOffsetMin => $composableBuilder(
+    column: $table.lastTimezoneOffsetMin,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$ProfilesTableAnnotationComposer get profileId {
+    final $$ProfilesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.profileId,
+      referencedTable: $db.profiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProfilesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.profiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$HydrationReminderSettingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HydrationReminderSettingsTable,
+          HydrationReminderSetting,
+          $$HydrationReminderSettingsTableFilterComposer,
+          $$HydrationReminderSettingsTableOrderingComposer,
+          $$HydrationReminderSettingsTableAnnotationComposer,
+          $$HydrationReminderSettingsTableCreateCompanionBuilder,
+          $$HydrationReminderSettingsTableUpdateCompanionBuilder,
+          (
+            HydrationReminderSetting,
+            $$HydrationReminderSettingsTableReferences,
+          ),
+          HydrationReminderSetting,
+          PrefetchHooks Function({bool profileId})
+        > {
+  $$HydrationReminderSettingsTableTableManager(
+    _$AppDatabase db,
+    $HydrationReminderSettingsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HydrationReminderSettingsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$HydrationReminderSettingsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$HydrationReminderSettingsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> profileId = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<int> startMinute = const Value.absent(),
+                Value<int> endMinute = const Value.absent(),
+                Value<int> frequencyMinutes = const Value.absent(),
+                Value<int> weekdaysMask = const Value.absent(),
+                Value<int> quietHoursStartMin = const Value.absent(),
+                Value<int> quietHoursEndMin = const Value.absent(),
+                Value<int?> lastTimezoneOffsetMin = const Value.absent(),
+                Value<int> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HydrationReminderSettingsCompanion(
+                profileId: profileId,
+                enabled: enabled,
+                startMinute: startMinute,
+                endMinute: endMinute,
+                frequencyMinutes: frequencyMinutes,
+                weekdaysMask: weekdaysMask,
+                quietHoursStartMin: quietHoursStartMin,
+                quietHoursEndMin: quietHoursEndMin,
+                lastTimezoneOffsetMin: lastTimezoneOffsetMin,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String profileId,
+                Value<bool> enabled = const Value.absent(),
+                Value<int> startMinute = const Value.absent(),
+                Value<int> endMinute = const Value.absent(),
+                Value<int> frequencyMinutes = const Value.absent(),
+                Value<int> weekdaysMask = const Value.absent(),
+                Value<int> quietHoursStartMin = const Value.absent(),
+                Value<int> quietHoursEndMin = const Value.absent(),
+                Value<int?> lastTimezoneOffsetMin = const Value.absent(),
+                required int updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => HydrationReminderSettingsCompanion.insert(
+                profileId: profileId,
+                enabled: enabled,
+                startMinute: startMinute,
+                endMinute: endMinute,
+                frequencyMinutes: frequencyMinutes,
+                weekdaysMask: weekdaysMask,
+                quietHoursStartMin: quietHoursStartMin,
+                quietHoursEndMin: quietHoursEndMin,
+                lastTimezoneOffsetMin: lastTimezoneOffsetMin,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $HydrationReminderSettingsTable,
+                    HydrationReminderSetting
+                  >(table),
+                  $$HydrationReminderSettingsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({profileId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (profileId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.profileId,
+                        referencedTable:
+                            $$HydrationReminderSettingsTableReferences
+                                ._profileIdTable(db),
+                        referencedColumn:
+                            $$HydrationReminderSettingsTableReferences
+                                ._profileIdTable(db)
+                                .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$HydrationReminderSettingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HydrationReminderSettingsTable,
+      HydrationReminderSetting,
+      $$HydrationReminderSettingsTableFilterComposer,
+      $$HydrationReminderSettingsTableOrderingComposer,
+      $$HydrationReminderSettingsTableAnnotationComposer,
+      $$HydrationReminderSettingsTableCreateCompanionBuilder,
+      $$HydrationReminderSettingsTableUpdateCompanionBuilder,
+      (HydrationReminderSetting, $$HydrationReminderSettingsTableReferences),
+      HydrationReminderSetting,
       PrefetchHooks Function({bool profileId})
     >;
 typedef $$ExercisesTableCreateCompanionBuilder = ExercisesCompanion Function({
@@ -17035,6 +19086,13 @@ class $AppDatabaseManager {
       $$MealEntriesTableTableManager(_db, _db.mealEntries);
   $$HydrationRecordsTableTableManager get hydrationRecords =>
       $$HydrationRecordsTableTableManager(_db, _db.hydrationRecords);
+  $$HydrationGoalHistoryTableTableManager get hydrationGoalHistory =>
+      $$HydrationGoalHistoryTableTableManager(_db, _db.hydrationGoalHistory);
+  $$HydrationReminderSettingsTableTableManager get hydrationReminderSettings =>
+      $$HydrationReminderSettingsTableTableManager(
+        _db,
+        _db.hydrationReminderSettings,
+      );
   $$ExercisesTableTableManager get exercises =>
       $$ExercisesTableTableManager(_db, _db.exercises);
   $$WorkoutRecordsTableTableManager get workoutRecords =>
