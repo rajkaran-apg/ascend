@@ -1,0 +1,12 @@
+name: ascend_proto_backup_restore
+description: Isolated Step 11 prototype validating .ascendbak (Argon2id + AES-256-GCM with header AAD).
+publish_to: none
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  cryptography: ^2.7.0
+
+dev_dependencies:
+  test: ^1.25.0

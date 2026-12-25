@@ -1,0 +1,13 @@
+name: ascend_proto_document_extraction
+description: Isolated Step 11 prototype validating local-only TXT, CSV, XLSX, DOCX extraction, magic-byte validation, zip-bomb guards, and zero-silent-invention review flags.
+publish_to: none
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  csv: ^6.0.0
+  excel: ^4.0.6
+  archive: ^3.6.1
+  xml: ^6.5.0
+  path: ^1.9.0

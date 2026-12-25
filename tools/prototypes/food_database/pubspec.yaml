@@ -1,0 +1,10 @@
+name: ascend_proto_food_db
+description: Isolated Step 11 prototype benchmarking offline SQLite food catalog search (10,000 synthetic rows).
+publish_to: none
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  sqlite3: ^3.0.0
+  path: ^1.9.0
