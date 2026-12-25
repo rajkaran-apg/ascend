@@ -36,9 +36,7 @@ class _ProfileListScreenState extends ConsumerState<ProfileListScreen> {
     if (!unlocked && profile.securityEnabled) {
       await context.push(AppRoutes.profileUnlock(profile.id));
     } else if (unlocked) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Active profile: ${profile.displayName}')),
-      );
+      context.go(AppRoutes.home);
     }
   }
 

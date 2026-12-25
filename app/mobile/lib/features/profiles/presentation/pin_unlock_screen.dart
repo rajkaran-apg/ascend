@@ -79,7 +79,7 @@ class _PinUnlockScreenState extends ConsumerState<PinUnlockScreen> {
         .unlockWithPin(profileId: widget.profileId, pin: _pinController.text);
     if (!mounted) return;
     if (res.success) {
-      context.go(AppRoutes.profiles);
+      context.go(AppRoutes.home);
       return;
     }
 
@@ -113,7 +113,7 @@ class _PinUnlockScreenState extends ConsumerState<PinUnlockScreen> {
         .unlockWithBiometrics(widget.profileId);
     if (!mounted) return;
     if (outcome == BiometricOutcome.authenticated) {
-      context.go(AppRoutes.profiles);
+      context.go(AppRoutes.home);
     } else if (outcome == BiometricOutcome.cancelled) {
       setState(() => _statusMessage = 'Biometric unlock cancelled. Use PIN.');
     } else if (outcome == BiometricOutcome.unavailable) {

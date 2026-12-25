@@ -1,4 +1,5 @@
 import 'package:ascend_app/app/routing/app_router.dart';
+import 'package:ascend_app/app/state/app_state.dart';
 import 'package:ascend_app/features/profiles/domain/profile_models.dart';
 import 'package:ascend_app/features/profiles/presentation/profile_providers.dart';
 import 'package:ascend_app/features/profiles/presentation/widgets/delete_profile_dialog.dart';
@@ -146,6 +147,8 @@ class _CreateEditProfileScreenState
               leagueOptIn: _leagueOptIn,
               preferences: prefs,
             );
+        ref.invalidate(activeProfilePreferencesProvider);
+        if (mounted) context.pop();
       } else {
         await ref
             .read(profileSessionProvider.notifier)
@@ -156,8 +159,9 @@ class _CreateEditProfileScreenState
               leagueOptIn: _leagueOptIn,
               makeActive: true,
             );
+        ref.invalidate(activeProfilePreferencesProvider);
+        if (mounted) context.go(AppRoutes.home);
       }
-      if (mounted) context.pop();
     } on ProfileFailure catch (e) {
       if (mounted) setState(() => _errorBanner = e.message);
     } on Object {

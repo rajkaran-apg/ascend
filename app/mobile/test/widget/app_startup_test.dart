@@ -3,11 +3,14 @@ import 'package:ascend_app/app/bootstrap/ascend_app.dart';
 import 'package:ascend_app/core/database/app_database.dart';
 import 'package:ascend_app/core/database/database_providers.dart';
 import 'package:ascend_app/core/errors/database_failure.dart';
+import 'package:ascend_app/features/profiles/domain/profile_management_repository.dart';
+import 'package:ascend_app/features/profiles/domain/profile_models.dart';
+import 'package:ascend_app/features/profiles/presentation/profile_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class _HealthyStartupNotifier extends DatabaseStartupStateNotifier {
-  _HealthyStartupNotifier(this._initial);
+class _StartupNotifierStub extends DatabaseStartupStateNotifier {
+  _StartupNotifierStub(this._initial);
 
   final DatabaseInitResult? _initial;
 
@@ -40,6 +43,55 @@ class _SequenceStartupNotifier extends DatabaseStartupStateNotifier {
   }
 }
 
+class _FakeSessionNotifier extends ProfileSessionNotifier {
+  _FakeSessionNotifier(this._initial);
+  final ProfileSessionState _initial;
+
+  @override
+  ProfileSessionState build() => _initial;
+
+  @override
+  Future<void> hydrate() async {}
+}
+
+class _EmptyProfileRepo implements ProfileManagementRepository {
+  @override
+  Future<List<ProfileSummary>> listProfiles() async => const <ProfileSummary>[];
+
+  @override
+  Future<ProfileDetails?> getProfileDetails(String profileId) async => null;
+
+  @override
+  Future<ProfileSummary?> getActiveProfile() async => null;
+
+  @override
+  Future<ProfileDetails> createProfile({
+    required String displayName,
+    required String avatarKey,
+    required ProfilePreferences preferences,
+    bool leagueOptIn = false,
+    bool makeActive = false,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<void> updateProfile({
+    required String profileId,
+    String? displayName,
+    String? avatarKey,
+    bool? leagueOptIn,
+    bool? securityEnabled,
+    bool? biometricEnabled,
+    ProfilePreferences? preferences,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<ProfileSummary> setActiveProfile(String profileId) =>
+      throw UnimplementedError();
+
+  @override
+  Future<bool> deleteProfile(String profileId) async => false;
+}
+
 const DatabaseHealthStatus _healthyStatus = DatabaseHealthStatus(
   schemaVersion: 1,
   sqliteVersion: '3.54.1',
@@ -51,39 +103,46 @@ const DatabaseHealthStatus _healthyStatus = DatabaseHealthStatus(
 
 void main() {
   testWidgets(
-    'ASCEND app renders loading state when database init has not completed',
+    'ASCEND app renders loading screen when database init has not completed',
     (WidgetTester tester) async {
       await tester.pumpWidget(const ProviderScope(child: AscendApp()));
       await tester.pump();
 
       expect(find.text('Preparing secure local storage…'), findsOneWidget);
-      expect(find.text('Application initialization successful.'), findsNothing);
-      expect(find.text('Manage local profiles'), findsNothing);
+      expect(find.text('Home'), findsNothing);
+      expect(find.text('Local Profiles'), findsNothing);
     },
   );
 
-  testWidgets('ASCEND app renders ready screen on DatabaseInitSuccess', (
-    WidgetTester tester,
-  ) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          databaseStartupStateProvider.overrideWith(
-            () => _HealthyStartupNotifier(
-              const DatabaseInitSuccess(_healthyStatus),
+  testWidgets(
+    'ASCEND app redirects to profiles when DB succeeds with no profiles',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseStartupStateProvider.overrideWith(
+              () => _StartupNotifierStub(
+                const DatabaseInitSuccess(_healthyStatus),
+              ),
             ),
-          ),
-        ],
-        child: const AscendApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
+            profileManagementRepositoryProvider.overrideWithValue(
+              _EmptyProfileRepo(),
+            ),
+            profileSessionProvider.overrideWith(
+              () => _FakeSessionNotifier(
+                const ProfileSessionState(hydrated: true),
+              ),
+            ),
+          ],
+          child: const AscendApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('ASCEND'), findsOneWidget);
-    expect(find.text('Application initialization successful.'), findsOneWidget);
-    expect(find.text('Development foundation is ready.'), findsOneWidget);
-    expect(find.text('Manage local profiles'), findsOneWidget);
-  });
+      expect(find.text('Local Profiles'), findsOneWidget);
+      expect(find.text('No profiles yet'), findsOneWidget);
+    },
+  );
 
   testWidgets(
     'ASCEND app shows safe error screen with retry for retryable failure and recovers',
@@ -104,6 +163,14 @@ void main() {
         ProviderScope(
           overrides: [
             databaseStartupStateProvider.overrideWith(() => notifier),
+            profileManagementRepositoryProvider.overrideWithValue(
+              _EmptyProfileRepo(),
+            ),
+            profileSessionProvider.overrideWith(
+              () => _FakeSessionNotifier(
+                const ProfileSessionState(hydrated: true),
+              ),
+            ),
           ],
           child: const AscendApp(),
         ),
@@ -111,8 +178,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Unable to open local database'), findsOneWidget);
-      expect(find.text('Application initialization successful.'), findsNothing);
-      expect(find.text('Manage local profiles'), findsNothing);
       expect(find.textContaining(secretMarker), findsNothing);
       expect(
         find.text(
@@ -126,11 +191,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(notifier.retryCalls, equals(1));
-      expect(
-        find.text('Application initialization successful.'),
-        findsOneWidget,
-      );
-      expect(find.text('Manage local profiles'), findsOneWidget);
+      expect(find.text('Local Profiles'), findsOneWidget);
     },
   );
 
@@ -159,7 +220,6 @@ void main() {
 
       expect(find.text('Unable to open local database'), findsOneWidget);
       expect(find.text('Try again'), findsNothing);
-      expect(find.text('Manage local profiles'), findsNothing);
       expect(
         find.text(
           'Your existing local data has not been deleted or overwritten.',
