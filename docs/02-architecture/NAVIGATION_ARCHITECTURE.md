@@ -1,7 +1,7 @@
 ---
 title: Navigation Architecture
 project: ASCEND
-status: Proposed
+status: Implemented (Step 14)
 created: 2026-12-25
 updated: 2026-12-25
 tags:
@@ -45,7 +45,7 @@ Defines ASCEND's proposed declarative routing structure using **GoRouter** (`go_
   /more/widgets              # Widget configuration & preview mask
 ```
 
-*(Exact tab labels and nesting will be finalized alongside wireframes in the Design System milestone.)*
+- **Active Step 14 Status:** Implemented in `app/mobile/lib/app/routing/app_router.dart` using `go_router 18.2.1` (`StatefulShellRoute.indexedStack`, 5 tabs + all 12 placeholder destinations + `/startup`, `/startup-error`, `/onboarding`, and `/profiles/:id/delete`). See [[STEP_14_APP_INTEGRATION]].
 
 ## Route Guards & Redirect Rules
 

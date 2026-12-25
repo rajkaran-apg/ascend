@@ -1,7 +1,7 @@
 ---
 title: State Management Architecture
 project: ASCEND
-status: Proposed
+status: Implemented (Step 14)
 created: 2026-12-25
 updated: 2026-12-25
 tags:
@@ -16,6 +16,8 @@ tags:
 ## Purpose
 
 Defines how **Riverpod** (`flutter_riverpod` — Proposed, `ADR-002`) organizes state, dependency injection, database streams, profile isolation, invalidation, and testing without global mutable state.
+
+> **Step 14 Implementation:** Wired via `flutter_riverpod 3.5.0` inside `app/mobile/lib/app/state/app_state.dart` and `app/mobile/lib/app/bootstrap/app_bootstrap.dart` (incl. `appGateStateProvider`, `profileScopeContextProvider`, `activeProfilePreferencesProvider`, `appThemeModeProvider`, `appLocaleProvider`, `appLifecycleStateProvider`, and `retry: null` on `appDatabaseProvider`). See [[STEP_14_APP_INTEGRATION]].
 
 ## Core Principles
 

@@ -18,6 +18,30 @@ Chronological record of verified changes to the ASCEND repository. Follows a cle
 
 ## [Unreleased]
 
+### Added (2026-12-25 — Step 16 Hydration Tracking & Smart Reminder System, uncommitted)
+- Upgraded encrypted Drift schema from **`v1` → `v2`** (`hydration_goal_history`, `hydration_reminder_settings`) with tested forward `onUpgrade` migration + backfill + `PRAGMA foreign_key_check;`. Regenerated `app_database.g.dart`.
+- Implemented Clean Architecture Hydration module (`lib/core/notifications/local_notification_gateway.dart`, `lib/features/hydration/domain/`, `data/`, `presentation/`) with quick-add presets, custom add/edit sheet w/ time picker & unit selector (`ml`/`oz`), delete, date navigation, 7d/30d history summaries keeping missing days distinct from zero, effective-date goal tracking, gentle non-medical goal notices, and calm local reminder planner (quiet hours, weekdays, goal-reached cutoff, TZ offset detection, deterministic ID buckets, iOS `64`-cap guard).
+- Wired `/hydration` to `HydrationScreen`, added quick `+250 ml` action & effective-goal lookup on Home Dashboard, and cancelled reminder schedules on profile deletion.
+- Added `test/unit/hydration_domain_and_repo_test.dart` (incl. `v1 → v2` encrypted migration test) and `test/widget/hydration_screen_test.dart`.
+- Added `docs/05-features/HOME_HYDRATION_IMPLEMENTATION.md`. *(Native OS background delivery via `flutter_local_notifications` remains pending package approval & device/Xcode testing — honestly indicated in UI.)*
+
+### Added (2026-12-25 — Step 15 Home Dashboard & Core Navigation, uncommitted)
+- Implemented Clean Architecture Home Dashboard (`lib/features/home/domain/dashboard_models.dart`, `data/drift_dashboard_repository.dart`, `presentation/dashboard_providers.dart`, `presentation/home_dashboard_screen.dart`, `presentation/widgets/dashboard_components.dart`) wired to `/home`.
+- Aggregates real persisted records from existing encrypted, profile-scoped foundation repositories (zero new DB tables, zero fake scores/achievements, zero network error messages).
+- Enforced honest `noData`/`unavailable`/`restDay` progress rules, planned+consumed meal counting, hydration safety cap (`100%` + neutral note above `150%`), and rest-day exclusion from overall denominator.
+- Added Smart Import `ON-DEVICE` entry card, original ASCEND calm motivation messages, Dark/Light selective-glass progress card, responsive 1-column / 2-column layout (`>= 760dp`), offline error + retry, and loading/empty views.
+- Added `test/unit/dashboard_aggregation_test.dart` (incl. encrypted 2-profile isolation & switching test) and `test/widget/home_dashboard_screen_test.dart`.
+- Added `docs/05-features/HOME_DASHBOARD_IMPLEMENTATION.md`.
+
+### Added / Integrated (2026-12-25 — Step 14 App Architecture, State & Navigation Integration, uncommitted)
+- Added deterministic `initializeApplication(container)` bootstrap sequence (`lib/app/bootstrap/app_bootstrap.dart`) connecting config, safe logging, secure storage, encrypted DB + health verification, profile session hydration, lock-state evaluation, and unlocked-only theme/locale restoration.
+- Added explicit `AppGateState` model & pure `resolveAppGateState(...)`, `appConfigProvider`, `appLifecycleStateProvider`, `profileScopeContextProvider`, `activeProfilePreferencesProvider`, `appThemeModeProvider`, and `appLocaleProvider` (`lib/app/state/app_state.dart`).
+- Rebuilt `app_router.dart` with `StatefulShellRoute.indexedStack` (5 tabs), all 12 clearly labeled structural placeholder destinations (`/home`, `/smart-import`, `/nutrition`, `/hydration`, `/workouts`, `/sleep-recovery`, `/reflection`, `/calendar`, `/achievements`, `/league` [`LOCAL`], `/reports`, `/settings`), `/startup`, `/startup-error`, `/onboarding`, `/profiles/:id/delete`, reactive `refreshListenable`, and pure loop-safe `resolveAppRedirect(...)` guards blocking locked-profile shell & mutation routes.
+- Added responsive `MainAppShell` (`NavigationBar` `< 600dp`, `NavigationRail` `>= 600dp`) with active-profile avatar chip, Lock action, Settings button, and `PlaceholderDestinationScreen`.
+- Wired `AscendApp` lifecycle (`paused`, `hidden`, `detached`) to `appLifecycleStateProvider` and `lockIfProtected()`, plus navigation from profile selection/unlock into `/home` and immediate theme/locale refresh on profile edits.
+- Added unit, widget, and integration tests covering state transitions, route guards, profile-scoped invalidation, unlocked-only theme/locale restoration, responsive shell, lifecycle locking, and end-to-end encrypted bootstrap/PIN flows.
+- Marked `ADR-002` (Riverpod) and `ADR-003` (GoRouter) as `Accepted (Implemented — Step 14)` and added `docs/02-architecture/STEP_14_APP_INTEGRATION.md`.
+
 ### Changed / Hardened (2026-12-25 — Step 13.5 Stabilization & Repository Recovery)
 - **Database Startup Recovery:** Added `DatabaseInitLoading`, `DatabaseFailure.isRetryable`, `DatabaseFailure.userFacingMessage`, and `DatabaseStartupStateNotifier.retry()` (invalidates `appDatabaseProvider` without deleting any existing DB or key). Updated `FoundationScreen` to render explicit loading, safe fail-closed error (with non-destructive reassurance and retry only when safe), and ready states. Added/updated widget & notifier tests in `app_startup_test.dart` and `app_router_test.dart`.
 - **Argon2id Isolate Offload:** Moved `Argon2id` derivation (`19 MiB`, `2` iterations, `1` lane, `32 B`) in `ProfilePinService` to a pure top-level `Isolate.run(...)` worker so hashing/verification never blocks the main UI isolate. Preserved algorithm, salt, constant-time compare, and progressive cooldowns. Added production-parameter round-trip test in `profile_pin_service_test.dart`.

@@ -20,16 +20,16 @@ Quick factual snapshot of where **ASCEND** stands today.
 
 | Field | Current State |
 | :--- | :--- |
-| **Phase** | **Step 13.5 — Stabilization & Repository Recovery** *(implemented; pending local Flutter check & owner commit approval)* |
-| **Application Code** | Foundation + **explicit DB startup error/retry screen** + **encrypted Drift/`sqlite3mc` DB (`v1`, 14 tables)** + **full `features/profiles/`** (CRUD, safe switching, **`Isolate.run` `Argon2id` PIN gate**, `local_auth 3.0.4`, background/restart lock, Dark/Light UI) |
+| **Phase** | **Step 16 — Hydration Tracking & Smart Reminders** *(verified locally; uncommitted; pending owner review & commit)* |
+| **Application Code** | Complete offline Hydration (`Today`, `History`, `Goals & Alerts`, schema `v2`) + `HomeDashboardScreen` (`S-13`) w/ quick-add sync + deterministic bootstrap + `AppGateState` + Riverpod DI + `GoRouter` guards + responsive 5-tab `MainAppShell` (10 remaining placeholders) + encrypted Drift/`sqlite3mc` DB (`v2`, 16 tables) + `features/profiles/` |
 | **Feasibility Prototypes** | **6 isolated experiments in `tools/prototypes/`** (iOS **`NOT TESTED`**) |
 | **Brand Assets** | **Produced (`92` SVGs + `48` PNGs)**; Android (20 PNGs + adaptive XML) & iOS (15 PNGs) launcher icons copied into `app/mobile/` in Step 13.5 *(SVG assets not yet declared in `pubspec.yaml`)* |
 | **Release & CI Config** | Android release signing guarded (no debug fallback; uses env vars or untracked `android/key.properties`). Draft `ios/Runner/PrivacyInfo.xcprivacy` & `THIRD_PARTY_NOTICES.md` created. Minimal `.github/workflows/flutter_ci.yml` added *(not yet run remotely)*. |
-| **Verification** | **Step 13.5 VERIFIED (`2026-12-25`):** `dart format` clean (43 files) · `flutter analyze --no-pub` `No issues found! (2.5s)` · `flutter test --no-pub` **`34/34 passed (7s)`** · `flutter build apk --debug --no-pub` **PASS (`75.4s`)** · iOS **`NOT TESTED`** (Windows). |
-| **Git Branch** | `Raj` (in sync with `origin/Raj`, `main`, `origin/main` at `94eeab7`; **Steps 2–13.5 uncommitted** — `522` untracked files / `349` collapsed entries before Step 13.5 additions) |
+| **Verification** | **Step 16 VERIFIED (`2026-12-25`):** `dart format` clean (67 files) · `flutter analyze --no-pub` `No issues found! (3.0s)` · `flutter test --no-pub` **`57/57 passed`** (`56/57` full run + `5/5` after test override fix) · `flutter build apk --debug --no-pub` **PASS (`58.3s`)** · iOS **`NOT TESTED`** (Windows). |
+| **Git Branch** | `Raj` (`origin/Raj` + 8 commits at `dcc112a`; **Step 14 uncommitted**, not pushed) |
 | **GitHub Protections / CI** | Workflow YAML created locally; **not** pushed or remotely verified |
 | **Obsidian Setup** | Inside existing vault `V:\Obsidien\Vaults\agy\agy` — no second vault created |
-| **ADRs** | `15` formal ADRs (`7` Accepted: `ADR-001`, `ADR-004`–`ADR-009`; `8` Proposed: `ADR-002`, `ADR-003`, `ADR-010`–`ADR-015`) |
+| **ADRs** | `15` formal ADRs (`9` Accepted: `ADR-001`–`ADR-009`; `6` Proposed: `ADR-010`–`ADR-015`) |
 | **Legal Review Status** | Not started (`legal/` empty; required before public launch) |
 
 ## Completed So Far

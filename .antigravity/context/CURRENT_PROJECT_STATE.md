@@ -14,17 +14,17 @@ updated: 2026-12-25
 
 | Aspect | Current Factual State |
 | :--- | :--- |
-| **Current Milestone** | **Step 13.5 — Stabilization & Repository Recovery** *(verified locally: `dart format`, `flutter analyze`, `34/34` tests, Android debug APK; **NOT committed**)* |
-| **Previous Milestones** | Step 1 (`94eeab7`) · Steps 2–13 completed on disk (uncommitted pending owner commit approval) |
+| **Current Milestone** | **Step 16 — Hydration Tracking & Smart Reminders** *(verified locally: schema `v2`, `dart format`, `flutter analyze`, `57/57` tests, debug APK `58.3s`; uncommitted)* |
+| **Previous Milestones** | Step 1 (`94eeab7`) · Steps 2–13.5 committed (`3bfe859`..`dcc112a`, not pushed) · Steps 14–15 verified locally (uncommitted) |
 | **Flutter Initialized?** | **Yes** (`app/mobile/`, `com.ascend.fitness`, `0.1.0+1`, Flutter `3.50.4` / Dart `3.14.4`, `minSdk 26`, iOS `15.0`) |
 | **Application Code?** | **Yes** — Foundation + **encrypted Drift/`sqlite3mc` DB (`v1`, 14 tables)** + **explicit startup failure/retry screen** + **`features/profiles/`** (CRUD, safe switching, background-isolate `Argon2id` PIN lock, `local_auth 3.0.4` biometrics) |
 | **Dependencies Installed?** | **Yes** (`flutter_riverpod 3.5.0`, `go_router 18.2.1`, `drift 2.36.0`, `sqlite3 3.9.4` w/ `sqlite3mc` hook, `flutter_secure_storage 10.3.4`, `cryptography 2.9.0`, `local_auth 3.0.4`, `path_provider 2.1.7`, `path 1.9.1`, `uuid 4.7.0`, `material_ui 1.14.0`, `cupertino_icons 1.0.9`) |
-| **Approved Technical ADRs** | `7` Accepted (`ADR-001`, `ADR-004`–`ADR-009`), `8` Proposed (`ADR-002`, `ADR-003`, `ADR-010`–`ADR-015`) |
+| **Approved Technical ADRs** | `9` Accepted (`ADR-001`–`ADR-009`), `6` Proposed (`ADR-010`–`ADR-015`) |
 | **Launcher Icons** | Android (20 PNGs + adaptive XML) & iOS (15 PNGs) copied into `app/mobile/` from `design/branding/app-icon/exports/`. *iOS build NOT TESTED (Windows).* |
 | **CI / Release Safety** | `.github/workflows/flutter_ci.yml` created (unrun remotely). Android release signing fails explicitly without env vars / `android/key.properties` (never falls back to debug signing). Draft `ios/Runner/PrivacyInfo.xcprivacy` and `THIRD_PARTY_NOTICES.md` created. |
 | **Legal / Compliance Review** | **Not started** (`legal/` empty; required before public launch) |
-| **Git Branch** | `Raj` (in sync with `origin/Raj`, `main`, `origin/main` at `94eeab7`; **all Steps 2–13.5 changes uncommitted**) |
-| **Next Step** | **Step 14 — Pending** (do **not** start until owner reviews Step 13.5, runs local Flutter checks if needed, and approves Git commits) |
+| **Git Branch** | `Raj` (`origin/Raj` + 8 commits at `dcc112a`; Step 14 changes uncommitted) |
+| **Next Step** | **M15 — Core Tracking MVP** (pending owner review & commit of Step 14; zero feature modules started) |
 
 ## Key Pending Items
 

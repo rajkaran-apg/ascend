@@ -27,8 +27,8 @@ Central registry of **ASCEND Architecture Decision Records (ADRs)** created in S
 
 ## Summary Counts
 
-- **Accepted:** `7` (`ADR-001`, `ADR-004`, `ADR-005`, `ADR-006`, `ADR-008`, `ADR-009` — implemented in Step 12, pending Android release R8 & iOS build verification noted per row; `ADR-007` implemented w/ `resetOnError: false`!)
-- **Proposed:** `8` (`ADR-002`, `ADR-003`, `ADR-010`–`ADR-015`)
+- **Accepted:** `9` (`ADR-001`, `ADR-002`, `ADR-003`, `ADR-004`–`ADR-009` — `ADR-002` & `ADR-003` implemented and verified in Step 14)
+- **Proposed:** `6` (`ADR-010`–`ADR-015`)
 - **Rejected / Superseded:** `0`
 
 ## Formal ADR Register
@@ -36,8 +36,8 @@ Central registry of **ASCEND Architecture Decision Records (ADRs)** created in S
 | ID | ADR Document | Status | What Is Needed to Accept / Next Action |
 | :--- | :--- | :--- | :--- |
 | `ADR-001` | [[ADR-001-flutter-framework]] | **Accepted** | Pin exact stable Flutter/Dart SDK at Step 5 |
-| `ADR-002` | [[ADR-002-riverpod-state-management]] | Proposed | Owner approval of `flutter_riverpod` (`3.x` vs `2.x`) & manual vs. codegen style |
-| `ADR-003` | [[ADR-003-gorouter-navigation]] | Proposed | Owner approval + pin `go_router` compatibility w/ Flutter stable |
+| `ADR-002` | [[ADR-002-riverpod-state-management]] | **Accepted (Implemented — Step 14)** | `flutter_riverpod 3.5.0` (manual providers, `retry: null` on DB, profile-scoped invalidation) |
+| `ADR-003` | [[ADR-003-gorouter-navigation]] | **Accepted (Implemented — Step 14)** | `go_router 18.2.1` (`StatefulShellRoute.indexedStack`, pure `resolveAppRedirect` guard, `refreshListenable`) |
 | `ADR-004` | [[ADR-004-clean-architecture-feature-first]] | **Accepted** | Enforce boundaries during PR reviews from Step 5 |
 | `ADR-005` | [[ADR-005-drift-and-sqlite]] | **Accepted (Implemented — Step 12)** | `drift 2.36.0` + `drift_dev 2.36.0` + 14-table schema `v1` + 17 passing tests in `app/mobile/` |
 | `ADR-006` | [[ADR-006-database-encryption]] | **Accepted (Implemented — Step 12)** | `sqlite3mc 2.8.0` via build hook active in `app/mobile/`; verify Android R8 release + iOS Xcode build + `THIRD_PARTY_NOTICES.md` |

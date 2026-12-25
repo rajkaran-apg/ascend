@@ -15,7 +15,7 @@ tags:
 | Field | Value |
 | :--- | :--- |
 | **ADR ID** | `ADR-002` |
-| **Status** | **Proposed** |
+| **Status** | **Accepted (Implemented — Step 14)** |
 | **Date** | `2026-12-25` |
 | **Deciders** | Pending Owner Approval |
 | **Related Docs** | [[STATE_MANAGEMENT_ARCHITECTURE]], [[TECHNOLOGY_STACK]], [[PROFILE_DATA_ISOLATION]] |
