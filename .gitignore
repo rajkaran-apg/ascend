@@ -1,0 +1,160 @@
+# ==============================================================================
+# ASCEND — Root .gitignore
+# Prepared for Flutter / Dart / Android / iOS / AI-assisted documentation repo
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Flutter & Dart
+# ------------------------------------------------------------------------------
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+doc/api/
+app/*/build/
+app/*/.dart_tool/
+app/*/.flutter-plugins
+app/*/.flutter-plugins-dependencies
+app/*/.packages
+*.g.dart.tmp
+*.mocks.dart
+pubspec.lock.bak
+
+# Keep pubspec.lock tracked for the Flutter app once initialized (do not ignore).
+
+# ------------------------------------------------------------------------------
+# Android
+# ------------------------------------------------------------------------------
+**/android/local.properties
+**/android/.gradle/
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/key.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/GeneratedPluginRegistrant.java
+*.apk
+*.aab
+*.ap_
+*.jks
+*.keystore
+keystore.properties
+upload-keystore.jks
+
+# ------------------------------------------------------------------------------
+# iOS & macOS (Xcode / CocoaPods)
+# ------------------------------------------------------------------------------
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/flutter_assets/
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/ios/DerivedData/
+**/ios/*.xcworkspace/xcuserdata/
+**/ios/*.xcodeproj/xcuserdata/
+**/ios/*.xcodeproj/project.xcworkspace/xcuserdata/
+**/ios/*.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+**/ios/*.mode1v3
+**/ios/*.mode2v3
+**/ios/*.perspectivev3
+**/ios/*.pbxuser
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.mobileprovision
+*.p12
+*.cer
+*.csr
+
+# ------------------------------------------------------------------------------
+# IDEs & Editors (keep shared project docs/configs untouched)
+# ------------------------------------------------------------------------------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/settings.json
+.vscode/launch.json
+.vscode/*.log
+*.swp
+*.swo
+*~
+*.bak
+*.tmp
+
+# ------------------------------------------------------------------------------
+# Operating System Metadata
+# ------------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ------------------------------------------------------------------------------
+# Secrets, Environment & Private Credentials
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+*.credentials
+credentials.json
+service-account*.json
+google-services.json
+GoogleService-Info.plist
+secrets/
+private/
+
+# ------------------------------------------------------------------------------
+# Local User Databases, Backups & Sensitive Exports (NEVER commit user data)
+# ------------------------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+*.ascendbak
+*.backup
+local-backups/
+exported-reports/
+
+# ------------------------------------------------------------------------------
+# Logs & Temp Files
+# ------------------------------------------------------------------------------
+*.log
+logs/
+tmp/
+temp/
+
+# ------------------------------------------------------------------------------
+# Explicit Project Files Kept Tracked (not ignored):
+# - docs/
+# - obsidian/
+# - .github/
+# - .agents/
+# - .antigravity/
+# - AGENTS.md
+# - assets/ (source assets)
+# - design/ (design sources)
+# - .env.example
+# ------------------------------------------------------------------------------
